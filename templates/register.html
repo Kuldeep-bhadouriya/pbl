@@ -1,38 +1,77 @@
 {% extends "base.html" %}
 {% block title %}Register - AI Wastage Reduction{% endblock %}
 {% block content %}
-<div class="row justify-content-center">
-  <div class="col-md-5">
-    <div class="card shadow-sm">
-      <div class="card-body p-4">
-        <h4 class="card-title mb-3">Create Account</h4>
-        <form method="POST">
+<div class="row justify-content-center align-items-center py-3 py-md-4">
+  <div class="col-md-7 col-lg-5 animate-scale">
+    <div class="card auth-card shadow-sm" style="border-top-color: var(--brand-success);">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <div class="mx-auto mb-3 kpi-icon-badge kpi-icon-success" style="width: 48px; height: 48px; font-size: 1.35rem; border-radius: 14px;">
+            <i class="bi bi-person-plus"></i>
+          </div>
+          <h4 class="card-title fw-bold mb-1">Create Account</h4>
+          <p class="text-muted small mb-0">Join the sustainable resource analytics workspace</p>
+        </div>
+
+        <form method="POST" data-loading-form>
           <div class="mb-3">
-            <label class="form-label">Full Name</label>
-            <input type="text" name="name" class="form-control" required>
+            <label class="form-label small fw-semibold">Full Name</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" name="name" class="form-control" required placeholder="Alex Morgan">
+            </div>
           </div>
           <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" name="email" class="form-control" required>
+            <label class="form-label small fw-semibold">Email</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" name="email" class="form-control" required placeholder="name@company.com">
+            </div>
           </div>
           <div class="mb-3">
-            <label class="form-label">Password (min 6 chars)</label>
-            <input type="password" name="password" class="form-control" minlength="6" required>
+            <label class="form-label small fw-semibold">Password (min 6 chars)</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" name="password" id="reg-password" class="form-control" minlength="6" required placeholder="At least 6 characters">
+              <button class="btn btn-outline-secondary" type="button" id="toggle-reg-pwd" aria-label="Show password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
           </div>
-          <div class="mb-3">
-            <label class="form-label">Role</label>
-            <select name="role" class="form-select">
-              <option value="user">Industry / User</option>
-              <option value="management">Management (Analytics Viewer)</option>
-            </select>
+          <div class="mb-4">
+            <label class="form-label small fw-semibold">Role</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+              <select name="role" class="form-select">
+                <option value="user">Industry / User</option>
+                <option value="management">Management (Analytics Viewer)</option>
+              </select>
+            </div>
           </div>
-          <button type="submit" class="btn btn-success w-100">Register</button>
+          <button type="submit" class="btn btn-success w-100 py-2 fw-semibold" data-loading-text="Creating account...">
+            <i class="bi bi-check2-circle me-1"></i>Register
+          </button>
         </form>
-        <div class="mt-3 text-center small">
-          Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a>
+
+        <div class="mt-4 text-center small text-muted">
+          Already registered? <a href="{{ url_for('auth.login') }}" class="fw-semibold text-decoration-none">Sign in</a>
         </div>
       </div>
     </div>
   </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const toggleRegBtn = document.getElementById("toggle-reg-pwd");
+  const regPwdInput = document.getElementById("reg-password");
+  if (toggleRegBtn && regPwdInput) {
+    toggleRegBtn.addEventListener("click", () => {
+      const isPwd = regPwdInput.type === "password";
+      regPwdInput.type = isPwd ? "text" : "password";
+      toggleRegBtn.innerHTML = isPwd ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+    });
+  }
+</script>
 {% endblock %}

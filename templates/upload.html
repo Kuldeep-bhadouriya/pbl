@@ -1,38 +1,67 @@
 {% extends "base.html" %}
 {% block title %}Upload Data - AI Wastage Reduction{% endblock %}
 {% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2 animate-in">
+  <div>
+    <h3 class="mb-0 fw-bold">Data Ingestion &amp; Logging</h3>
+    <p class="text-muted small mb-0">Import historical consumption batches via CSV or record individual wastage entries</p>
+  </div>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+  </a>
+</div>
+
 <div class="row g-4">
-  <div class="col-lg-5">
-    <div class="card shadow-sm h-100">
-      <div class="card-body">
-        <h5 class="card-title mb-3">Bulk CSV Upload</h5>
-        <p class="text-muted small">
-          Upload historical consumption and wastage logs.
-          <a href="{{ url_for('wastage.download_template') }}">Download CSV template</a>
-        </p>
-        <form method="POST" enctype="multipart/form-data">
+  <div class="col-lg-5 animate-in stagger-1">
+    <div class="card card-interactive h-100">
+      <div class="card-header-clean d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="card-title fw-semibold mb-0"><i class="bi bi-filetype-csv text-primary me-2"></i>Bulk CSV Upload</h5>
+          <small class="text-muted">Upload historical consumption and wastage logs</small>
+        </div>
+        <a href="{{ url_for('wastage.download_template') }}" class="btn btn-sm btn-outline-primary">
+          <i class="bi bi-download me-1"></i>Template
+        </a>
+      </div>
+      <div class="card-body d-flex flex-column justify-content-between">
+        <form method="POST" enctype="multipart/form-data" id="csv-upload-form" data-loading-form>
           <input type="hidden" name="mode" value="csv">
-          <div class="mb-3">
-            <input type="file" name="file" accept=".csv" class="form-control" required>
-          </div>
-          <button type="submit" class="btn btn-primary w-100">Import CSV Records</button>
+          <label for="csv-file-input" class="csv-dropzone d-block mb-3" id="csv-dropzone">
+            <div class="drop-icon mb-2"><i class="bi bi-cloud-arrow-up"></i></div>
+            <div class="fw-semibold mb-1" id="csv-file-label">Drop your CSV file here, or click to browse</div>
+            <div class="small text-muted" id="csv-file-meta">Supports standard <code>.csv</code> files matching the template schema</div>
+            <input type="file" name="file" id="csv-file-input" accept=".csv" class="form-control mt-3" required>
+          </label>
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" data-loading-text="Importing CSV...">
+            <i class="bi bi-upload me-1"></i>Import CSV Records
+          </button>
         </form>
+        <div class="mt-3 pt-3 border-top small text-muted">
+          <i class="bi bi-info-circle me-1"></i>Need the expected column layout?
+          <a href="{{ url_for('wastage.download_template') }}" class="fw-medium text-decoration-none">Download CSV template</a>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="col-lg-7">
-    <div class="card shadow-sm h-100">
+  <div class="col-lg-7 animate-in stagger-2">
+    <div class="card card-interactive h-100">
+      <div class="card-header-clean d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <h5 class="card-title fw-semibold mb-0"><i class="bi bi-journal-plus text-success me-2"></i>Log Single Wastage Record</h5>
+          <small class="text-muted">Record a single operational entry directly into the ledger</small>
+        </div>
+        <span class="soft-badge soft-badge-success tabular-nums" id="manual-waste-preview">Waste preview: --</span>
+      </div>
       <div class="card-body">
-        <h5 class="card-title mb-3">Log Single Wastage Record</h5>
-        <form method="POST" class="row g-3">
+        <form method="POST" class="row g-3" data-loading-form>
           <input type="hidden" name="mode" value="manual">
           <div class="col-md-4">
-            <label class="form-label">Date</label>
+            <label class="form-label small fw-semibold">Date</label>
             <input type="date" name="date" value="{{ today }}" class="form-control" required>
           </div>
           <div class="col-md-4">
-            <label class="form-label">Sector</label>
+            <label class="form-label small fw-semibold">Sector</label>
             <select name="sector" class="form-select" required>
               {% for sec in sectors %}
                 <option value="{{ sec }}">{{ sec }}</option>
@@ -40,39 +69,105 @@
             </select>
           </div>
           <div class="col-md-4">
-            <label class="form-label">Item Name</label>
+            <label class="form-label small fw-semibold">Item Name</label>
             <input type="text" name="item_name" class="form-control" placeholder="Fresh Vegetables" required>
           </div>
           <div class="col-md-4">
-            <label class="form-label">Quantity Supplied</label>
-            <input type="number" step="0.01" min="0.01" name="quantity_supplied" class="form-control" required>
+            <label class="form-label small fw-semibold">Quantity Supplied</label>
+            <input type="number" step="0.01" min="0.01" name="quantity_supplied" id="manual-supplied" class="form-control" required>
           </div>
           <div class="col-md-4">
-            <label class="form-label">Quantity Used</label>
-            <input type="number" step="0.01" min="0" name="quantity_used" class="form-control" required>
+            <label class="form-label small fw-semibold">Quantity Used</label>
+            <input type="number" step="0.01" min="0" name="quantity_used" id="manual-used" class="form-control" required>
           </div>
           <div class="col-md-4">
-            <label class="form-label">Quantity Wasted (optional)</label>
-            <input type="number" step="0.01" min="0" name="quantity_wasted" class="form-control" placeholder="Auto = Supplied - Used">
+            <label class="form-label small fw-semibold">Quantity Wasted (optional)</label>
+            <input type="number" step="0.01" min="0" name="quantity_wasted" id="manual-wasted" class="form-control" placeholder="Auto-calculated">
           </div>
           <div class="col-md-4">
-            <label class="form-label">Storage Days</label>
+            <label class="form-label small fw-semibold">Storage Days</label>
             <input type="number" min="0" name="storage_days" value="3" class="form-control" required>
           </div>
           <div class="col-md-4">
-            <label class="form-label">Temperature (°C)</label>
+            <label class="form-label small fw-semibold">Temperature (°C)</label>
             <input type="number" step="0.1" name="temperature_c" value="18.0" class="form-control" required>
           </div>
           <div class="col-md-4">
-            <label class="form-label">Unit Cost</label>
+            <label class="form-label small fw-semibold">Unit Cost</label>
             <input type="number" step="0.01" min="0" name="unit_cost" value="45.0" class="form-control" required>
           </div>
-          <div class="col-12">
-            <button type="submit" class="btn btn-success">Save Record</button>
+          <div class="col-12 mt-3">
+            <button type="submit" class="btn btn-success px-4 py-2 fw-semibold" data-loading-text="Saving Record...">
+              <i class="bi bi-check-lg me-1"></i>Save Record
+            </button>
           </div>
         </form>
       </div>
     </div>
   </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const dropzone = document.getElementById("csv-dropzone");
+  const fileInput = document.getElementById("csv-file-input");
+  const fileLabel = document.getElementById("csv-file-label");
+  const fileMeta = document.getElementById("csv-file-meta");
+
+  function updateFilePreview(file) {
+    if (!file) return;
+    fileLabel.textContent = file.name;
+    fileMeta.textContent = `${(file.size / 1024).toFixed(1)} KB ready for import`;
+  }
+
+  if (fileInput && dropzone) {
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) updateFilePreview(fileInput.files[0]);
+    });
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("drag-over");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("drag-over");
+      });
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      if (e.dataTransfer && e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        updateFilePreview(e.dataTransfer.files[0]);
+      }
+    });
+  }
+
+  const supInput = document.getElementById("manual-supplied");
+  const usedInput = document.getElementById("manual-used");
+  const wasteInput = document.getElementById("manual-wasted");
+  const wastePreview = document.getElementById("manual-waste-preview");
+
+  function refreshWastePreview() {
+    const sup = parseFloat(supInput.value);
+    const used = parseFloat(usedInput.value);
+    const explicit = parseFloat(wasteInput.value);
+    if (!Number.isFinite(sup) || sup <= 0) {
+      wastePreview.textContent = "Waste preview: --";
+      return;
+    }
+    const wasted = Number.isFinite(explicit) ? explicit : Math.max(0, sup - (Number.isFinite(used) ? used : 0));
+    const pct = ((wasted / sup) * 100).toFixed(1);
+    wastePreview.textContent = `Waste preview: ${wasted.toFixed(1)} units (${pct}%)`;
+  }
+
+  [supInput, usedInput, wasteInput].forEach((el) => {
+    if (el) el.addEventListener("input", refreshWastePreview);
+  });
+</script>
 {% endblock %}

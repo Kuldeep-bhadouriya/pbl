@@ -1,9 +1,21 @@
 {% extends "base.html" %}
 {% block title %}Page Not Found - AI Wastage Reduction{% endblock %}
 {% block content %}
-<div class="text-center py-5">
-  <h1 class="display-5 fw-bold">404 — Page Not Found</h1>
-  <p class="text-muted">The requested page does not exist.</p>
-  <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Return to Dashboard</a>
+<div class="row justify-content-center py-5">
+  <div class="col-md-6">
+    <div class="card shadow-sm text-center p-4 p-md-5 animate-scale">
+      <div class="mx-auto mb-3 kpi-icon-badge kpi-icon-primary" style="width: 64px; height: 64px; font-size: 1.75rem; border-radius: 16px;">
+        <i class="bi bi-compass"></i>
+      </div>
+      <span class="soft-badge soft-badge-primary mx-auto mb-2">Error 404</span>
+      <h1 class="h3 fw-bold mb-2">404 — Page Not Found</h1>
+      <p class="text-muted mb-4">The requested page does not exist or may have been moved.</p>
+      <div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary px-4">
+          <i class="bi bi-arrow-left me-1"></i>Return to Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
 </div>
 {% endblock %}

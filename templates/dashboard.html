@@ -1,65 +1,95 @@
 {% extends "base.html" %}
 {% block title %}Dashboard - AI Wastage Reduction{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 animate-in">
   <div>
-    <h3 class="mb-0">Wastage Overview</h3>
-    <small class="text-muted">Monitor resource utilization, historical trends, and AI forecasts</small>
+    <div class="d-flex align-items-center gap-2 mb-1">
+      <h3 class="mb-0 fw-bold">Wastage Overview</h3>
+      <span class="soft-badge soft-badge-success d-inline-flex align-items-center gap-1">
+        <span class="status-dot"></span> Live Analytics
+      </span>
+    </div>
+    <p class="text-muted small mb-0">Monitor resource utilization, historical trends, and AI forecasts</p>
   </div>
   <div class="d-flex flex-wrap gap-2 align-items-center no-print">
-    <select id="filter-sector" class="form-select form-select-sm" style="width: auto;">
-      <option value="All">All Sectors</option>
-      <option value="Food">Food</option>
-      <option value="Retail">Retail</option>
-      <option value="Energy">Energy</option>
-      <option value="Manufacturing">Manufacturing</option>
-    </select>
-    <select id="filter-days" class="form-select form-select-sm" style="width: auto;">
-      <option value="">All Time</option>
-      <option value="30">Last 30 Days</option>
-      <option value="90">Last 90 Days</option>
-    </select>
+    <div class="input-group input-group-sm" style="width: auto;">
+      <span class="input-group-text"><i class="bi bi-funnel"></i></span>
+      <select id="filter-sector" class="form-select form-select-sm" style="width: auto;" aria-label="Filter by sector">
+        <option value="All">All Sectors</option>
+        <option value="Food">Food</option>
+        <option value="Retail">Retail</option>
+        <option value="Energy">Energy</option>
+        <option value="Manufacturing">Manufacturing</option>
+      </select>
+    </div>
+    <div class="input-group input-group-sm" style="width: auto;">
+      <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+      <select id="filter-days" class="form-select form-select-sm" style="width: auto;" aria-label="Filter by timeframe">
+        <option value="">All Time</option>
+        <option value="30">Last 30 Days</option>
+        <option value="90">Last 90 Days</option>
+      </select>
+    </div>
     {% if current_user.role in ('admin', 'user') %}
-      <a href="{{ url_for('wastage.upload_data') }}" class="btn btn-outline-primary btn-sm">Upload CSV</a>
-      <a href="{{ url_for('wastage.predict_page') }}" class="btn btn-primary btn-sm">AI Predictor</a>
+      <a href="{{ url_for('wastage.upload_data') }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-cloud-arrow-up me-1"></i>Upload CSV
+      </a>
+      <a href="{{ url_for('wastage.predict_page') }}" class="btn btn-primary btn-sm">
+        <i class="bi bi-cpu me-1"></i>AI Predictor
+      </a>
     {% endif %}
   </div>
 </div>
 
-<div class="row g-3 mb-4">
-  <div class="col-6 col-lg-3">
-    <div class="card kpi-card shadow-sm h-100">
+<div class="row g-3 mb-4" id="kpi-row">
+  <div class="col-sm-6 col-lg-3 animate-in stagger-1">
+    <div class="card kpi-card h-100">
       <div class="card-body">
-        <div class="text-muted small">Historical Records</div>
-        <div class="fs-3 fw-bold" id="kpi-total-records">{{ summary.kpis.total_records }}</div>
-        <div class="small text-muted" id="kpi-total-supplied">{{ "%.2f"|format(summary.kpis.total_supplied) }} units supplied</div>
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div class="text-muted small fw-medium">Historical Records</div>
+          <span class="kpi-icon-badge kpi-icon-primary"><i class="bi bi-database"></i></span>
+        </div>
+        <div class="fs-3 fw-bold tabular-nums" id="kpi-total-records">{{ summary.kpis.total_records }}</div>
+        <div class="small text-muted mt-1 tabular-nums" id="kpi-total-supplied">{{ "%.2f"|format(summary.kpis.total_supplied) }} units supplied</div>
       </div>
     </div>
   </div>
-  <div class="col-6 col-lg-3">
-    <div class="card kpi-card kpi-danger shadow-sm h-100">
+
+  <div class="col-sm-6 col-lg-3 animate-in stagger-2">
+    <div class="card kpi-card kpi-danger h-100">
       <div class="card-body">
-        <div class="text-muted small">Average Wastage Rate</div>
-        <div class="fs-3 fw-bold text-danger" id="kpi-avg-waste-pct">{{ summary.kpis.avg_wastage_pct }}%</div>
-        <div class="small text-muted">Across selected filter</div>
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div class="text-muted small fw-medium">Average Wastage Rate</div>
+          <span class="kpi-icon-badge kpi-icon-danger"><i class="bi bi-graph-down-arrow"></i></span>
+        </div>
+        <div class="fs-3 fw-bold text-danger tabular-nums" id="kpi-avg-waste-pct">{{ summary.kpis.avg_wastage_pct }}%</div>
+        <div class="small text-muted mt-1">Across selected filter</div>
       </div>
     </div>
   </div>
-  <div class="col-6 col-lg-3">
-    <div class="card kpi-card kpi-warning shadow-sm h-100">
+
+  <div class="col-sm-6 col-lg-3 animate-in stagger-3">
+    <div class="card kpi-card kpi-warning h-100">
       <div class="card-body">
-        <div class="text-muted small">Estimated Cost Loss</div>
-        <div class="fs-3 fw-bold" id="kpi-cost-loss">{{ "%.2f"|format(summary.kpis.total_cost_loss) }}</div>
-        <div class="small text-success" id="kpi-potential-savings">Est. savings: {{ "%.2f"|format(summary.kpis.estimated_potential_savings) }}</div>
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div class="text-muted small fw-medium">Estimated Cost Loss</div>
+          <span class="kpi-icon-badge kpi-icon-warning"><i class="bi bi-cash-stack"></i></span>
+        </div>
+        <div class="fs-3 fw-bold tabular-nums" id="kpi-cost-loss">{{ "%.2f"|format(summary.kpis.total_cost_loss) }}</div>
+        <div class="small text-success fw-medium mt-1 tabular-nums" id="kpi-potential-savings">Est. savings: {{ "%.2f"|format(summary.kpis.estimated_potential_savings) }}</div>
       </div>
     </div>
   </div>
-  <div class="col-6 col-lg-3">
-    <div class="card kpi-card kpi-success shadow-sm h-100">
+
+  <div class="col-sm-6 col-lg-3 animate-in stagger-4">
+    <div class="card kpi-card kpi-success h-100">
       <div class="card-body">
-        <div class="text-muted small">AI Predictions Logged</div>
-        <div class="fs-3 fw-bold text-success" id="kpi-total-predictions">{{ summary.kpis.total_predictions }}</div>
-        <div class="small text-muted">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div class="text-muted small fw-medium">AI Predictions Logged</div>
+          <span class="kpi-icon-badge kpi-icon-success"><i class="bi bi-stars"></i></span>
+        </div>
+        <div class="fs-3 fw-bold text-success tabular-nums" id="kpi-total-predictions">{{ summary.kpis.total_predictions }}</div>
+        <div class="small text-muted mt-1">
           {% if summary.model_metrics %}
             Model: {{ summary.model_metrics.best_model }} (R² {{ summary.model_metrics.models[summary.model_metrics.best_model].r2 }})
           {% else %}
@@ -72,20 +102,32 @@
 </div>
 
 <div class="row g-4 mb-4">
-  <div class="col-lg-8">
-    <div class="card shadow-sm h-100">
+  <div class="col-lg-8 animate-in stagger-3">
+    <div class="card card-interactive h-100">
+      <div class="card-header-clean d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="card-title fw-semibold mb-0">Resource Supplied vs. Wasted Trend</h6>
+          <small class="text-muted">Recent daily resource utilization comparison</small>
+        </div>
+        <span class="soft-badge soft-badge-primary">Recent Days</span>
+      </div>
       <div class="card-body">
-        <h6 class="card-title mb-3">Resource Supplied vs. Wasted Trend (Recent Days)</h6>
         <div class="chart-wrapper">
           <canvas id="trendChart"></canvas>
         </div>
       </div>
     </div>
   </div>
-  <div class="col-lg-4">
-    <div class="card shadow-sm h-100">
+  <div class="col-lg-4 animate-in stagger-4">
+    <div class="card card-interactive h-100">
+      <div class="card-header-clean d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="card-title fw-semibold mb-0">Cost Loss by Sector</h6>
+          <small class="text-muted">Proportional financial impact</small>
+        </div>
+        <span class="soft-badge soft-badge-warning">Breakdown</span>
+      </div>
       <div class="card-body">
-        <h6 class="card-title mb-3">Cost Loss by Sector</h6>
         <div class="chart-wrapper">
           <canvas id="sectorChart"></canvas>
         </div>
@@ -95,22 +137,37 @@
 </div>
 
 <div class="row g-4">
-  <div class="col-lg-6">
-    <div class="card shadow-sm h-100">
+  <div class="col-lg-6 animate-in stagger-5">
+    <div class="card card-interactive h-100">
+      <div class="card-header-clean d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="card-title fw-semibold mb-0">Top High-Waste Items</h6>
+          <small class="text-muted">Ranked by cumulative cost loss</small>
+        </div>
+        <span class="soft-badge soft-badge-danger">Hotspots</span>
+      </div>
       <div class="card-body">
-        <h6 class="card-title mb-3">Top High-Waste Items (Cost Loss)</h6>
         <div class="chart-wrapper">
           <canvas id="topItemsChart"></canvas>
         </div>
       </div>
     </div>
   </div>
-  <div class="col-lg-6">
-    <div class="card shadow-sm h-100">
+
+  <div class="col-lg-6 animate-in stagger-6">
+    <div class="card card-interactive h-100">
+      <div class="card-header-clean d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="card-title fw-semibold mb-0">Wastage Hotspots Breakdown</h6>
+          <small class="text-muted">Priority items &amp; active ML model evaluation</small>
+        </div>
+        <a href="{{ url_for('wastage.reports_page') }}" class="btn btn-sm btn-outline-secondary py-0 px-2 no-print" style="font-size: 0.78rem;">
+          Full Report <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
       <div class="card-body">
-        <h6 class="card-title mb-3">Wastage Hotspots Breakdown</h6>
         <div class="table-responsive mb-3">
-          <table class="table table-sm align-middle mb-0">
+          <table class="table table-sm table-modern align-middle mb-0">
             <thead>
               <tr>
                 <th>Item</th>
@@ -123,11 +180,16 @@
           </table>
         </div>
         {% if summary.model_metrics %}
-        <div class="border-top pt-3">
-          <div class="small fw-semibold mb-2">ML Model Evaluation ({{ summary.model_metrics.dataset_rows }} training rows)</div>
+        <div class="border-top pt-3 mt-2">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="small fw-semibold">
+              <i class="bi bi-cpu text-primary me-1"></i>ML Model Evaluation ({{ summary.model_metrics.dataset_rows }} training rows)
+            </div>
+            <span class="soft-badge soft-badge-success">{{ summary.model_metrics.best_model }}</span>
+          </div>
           <div class="table-responsive">
-            <table class="table table-sm table-bordered small mb-0">
-              <thead class="table-light">
+            <table class="table table-sm table-bordered table-modern small mb-0">
+              <thead>
                 <tr>
                   <th>Algorithm</th>
                   <th>MAE</th>
@@ -135,10 +197,15 @@
                   <th>R² Score</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody class="tabular-nums">
                 {% for name, m in summary.model_metrics.models.items() %}
                 <tr class="{% if name == summary.model_metrics.best_model %}table-success fw-semibold{% endif %}">
-                  <td>{{ name }}{% if name == summary.model_metrics.best_model %} (Active){% endif %}</td>
+                  <td>
+                    {% if name == summary.model_metrics.best_model %}
+                      <span class="status-dot me-1"></span>
+                    {% endif %}
+                    {{ name }}{% if name == summary.model_metrics.best_model %} (Active){% endif %}
+                  </td>
                   <td>{{ m.mae }}</td>
                   <td>{{ m.rmse }}</td>
                   <td>{{ m.r2 }}</td>

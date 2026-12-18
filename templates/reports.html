@@ -1,56 +1,70 @@
 {% extends "base.html" %}
 {% block title %}Reports - AI Wastage Reduction{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 animate-in">
   <div>
-    <h3 class="mb-0">Wastage & Prediction Reports</h3>
-    <small class="text-muted">Filtered view: {{ selected_sector }} Sector</small>
+    <h3 class="mb-0 fw-bold">Wastage & Prediction Reports</h3>
+    <p class="text-muted small mb-0">Filtered view: <span class="fw-semibold text-dark">{{ selected_sector }}</span> Sector</p>
   </div>
-  <div class="d-flex flex-wrap gap-2 no-print">
-    <input type="search" id="table-search" class="form-control form-control-sm" style="width: 190px;" placeholder="Filter by item...">
+  <div class="d-flex flex-wrap gap-2 no-print align-items-center">
+    <div class="input-group input-group-sm" style="width: 210px;">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="search" id="table-search" class="form-control form-control-sm" placeholder="Filter by item...">
+    </div>
     <form method="GET" class="d-flex gap-2">
-      <select name="sector" class="form-select form-select-sm" onchange="this.form.submit()">
+      <select name="sector" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Sector filter">
         {% for sec in sectors %}
           <option value="{{ sec }}" {% if selected_sector == sec %}selected{% endif %}>{{ sec }}</option>
         {% endfor %}
       </select>
     </form>
-    <a href="{{ url_for('wastage.export_csv', sector=selected_sector) }}" class="btn btn-success btn-sm">Download CSV</a>
-    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()">Print / Save PDF</button>
+    <a href="{{ url_for('wastage.export_csv', sector=selected_sector) }}" class="btn btn-success btn-sm">
+      <i class="bi bi-file-earmark-spreadsheet me-1"></i>Download CSV
+    </a>
+    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()">
+      <i class="bi bi-printer me-1"></i>Print / Save PDF
+    </button>
   </div>
 </div>
 
-<div class="card shadow-sm mb-4">
-  <div class="card-body">
-    <h5 class="card-title">Recent Historical Records (Latest 50)</h5>
+<div class="card card-interactive mb-4 animate-in stagger-1">
+  <div class="card-header-clean d-flex justify-content-between align-items-center">
+    <h5 class="card-title fw-semibold mb-0"><i class="bi bi-table text-primary me-2"></i>Recent Historical Records (Latest 50)</h5>
+    <span class="soft-badge soft-badge-primary tabular-nums" id="records-visible-count">{{ records|length }} rows</span>
+  </div>
+  <div class="card-body p-0">
     <div class="table-responsive">
-      <table class="table table-sm table-striped align-middle" id="records-table">
+      <table class="table table-sm table-modern align-middle mb-0" id="records-table">
         <thead>
           <tr>
-            <th>Date</th>
+            <th class="ps-3">Date</th>
             <th>Sector</th>
             <th>Item</th>
             <th>Supplied</th>
             <th>Used</th>
             <th>Wasted</th>
             <th>Waste %</th>
-            <th>Cost Loss</th>
+            <th class="pe-3">Cost Loss</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody class="tabular-nums">
           {% for r in records %}
           <tr>
-            <td>{{ r.record_date }}</td>
-            <td>{{ r.sector }}</td>
-            <td>{{ r.item_name }}</td>
+            <td class="ps-3 text-muted">{{ r.record_date }}</td>
+            <td><span class="soft-badge soft-badge-primary">{{ r.sector }}</span></td>
+            <td class="fw-medium">{{ r.item_name }}</td>
             <td>{{ r.quantity_supplied }}</td>
             <td>{{ r.quantity_used }}</td>
             <td>{{ r.quantity_wasted }}</td>
-            <td>{{ r.wastage_pct }}%</td>
-            <td>{{ "%.2f"|format(r.cost_loss) }}</td>
+            <td>
+              <span class="soft-badge {% if r.wastage_pct >= 15 %}soft-badge-danger{% elif r.wastage_pct >= 7 %}soft-badge-warning{% else %}soft-badge-success{% endif %}">
+                {{ r.wastage_pct }}%
+              </span>
+            </td>
+            <td class="pe-3 fw-semibold text-danger">{{ "%.2f"|format(r.cost_loss) }}</td>
           </tr>
           {% else %}
-          <tr><td colspan="8" class="text-center text-muted">No records found.</td></tr>
+          <tr><td colspan="8" class="text-center text-muted py-4">No records found.</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -58,41 +72,44 @@
   </div>
 </div>
 
-<div class="card shadow-sm">
-  <div class="card-body">
-    <h5 class="card-title">Recent AI Predictions & Recommendations</h5>
+<div class="card card-interactive animate-in stagger-2">
+  <div class="card-header-clean d-flex justify-content-between align-items-center">
+    <h5 class="card-title fw-semibold mb-0"><i class="bi bi-stars text-success me-2"></i>Recent AI Predictions &amp; Recommendations</h5>
+    <span class="soft-badge soft-badge-success tabular-nums">{{ predictions|length }} logs</span>
+  </div>
+  <div class="card-body p-0">
     <div class="table-responsive">
-      <table class="table table-sm table-striped align-middle">
+      <table class="table table-sm table-modern align-middle mb-0">
         <thead>
           <tr>
-            <th>Sector</th>
+            <th class="ps-3">Sector</th>
             <th>Item</th>
             <th>Supplied</th>
             <th>Predicted Waste</th>
             <th>Waste %</th>
             <th>Risk</th>
             <th>Potential Savings</th>
-            <th>Top Recommendation</th>
+            <th class="pe-3">Top Recommendation</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody class="tabular-nums">
           {% for p in predictions %}
           <tr>
-            <td>{{ p.sector }}</td>
-            <td>{{ p.item_name }}</td>
+            <td class="ps-3"><span class="soft-badge soft-badge-primary">{{ p.sector }}</span></td>
+            <td class="fw-medium">{{ p.item_name }}</td>
             <td>{{ p.quantity_supplied }}</td>
             <td>{{ p.predicted_waste }}</td>
             <td>{{ p.wastage_pct }}%</td>
             <td>
-              <span class="badge {% if p.risk_level == 'High' %}bg-danger{% elif p.risk_level == 'Medium' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+              <span class="badge rounded-pill {% if p.risk_level == 'High' %}bg-danger{% elif p.risk_level == 'Medium' %}bg-warning text-dark{% else %}bg-success{% endif %}">
                 {{ p.risk_level }}
               </span>
             </td>
             <td class="text-success fw-semibold">{{ "%.2f"|format(p.potential_savings) }}</td>
-            <td class="small">{{ p.recommendations[0] if p.recommendations else '-' }}</td>
+            <td class="pe-3 small text-muted">{{ p.recommendations[0] if p.recommendations else '-' }}</td>
           </tr>
           {% else %}
-          <tr><td colspan="8" class="text-center text-muted">No AI predictions logged yet.</td></tr>
+          <tr><td colspan="8" class="text-center text-muted py-4">No AI predictions logged yet.</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -105,12 +122,17 @@
 <script>
   const searchInput = document.getElementById("table-search");
   const tableRows = document.querySelectorAll("#records-table tbody tr");
+  const countBadge = document.getElementById("records-visible-count");
   if (searchInput) {
     searchInput.addEventListener("input", () => {
       const term = searchInput.value.toLowerCase();
+      let visible = 0;
       tableRows.forEach((row) => {
-        row.style.display = row.textContent.toLowerCase().includes(term) ? "" : "none";
+        const match = row.textContent.toLowerCase().includes(term);
+        row.style.display = match ? "" : "none";
+        if (match) visible += 1;
       });
+      if (countBadge) countBadge.textContent = `${visible} rows`;
     });
   }
 </script>

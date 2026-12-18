@@ -1,14 +1,62 @@
-/* Interactive Chart.js rendering and live filter updates for the dashboard */
+/* Interactive Chart.js rendering, count-up transitions, and live filter updates */
 
 let trendChartInstance = null;
 let sectorChartInstance = null;
 let topItemsChartInstance = null;
+
+const activeAnimations = new WeakMap();
+
+if (typeof Chart !== "undefined") {
+  Chart.defaults.font.family = '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  Chart.defaults.color = "#64748b";
+}
 
 function formatNumber(num) {
   return Number(num || 0).toLocaleString(undefined, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function animateNumericText(el, targetValue, formatter, duration = 550) {
+  if (!el) return;
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const target = Number(targetValue || 0);
+  if (reducedMotion || Number.isNaN(target)) {
+    el.textContent = formatter(target);
+    return;
+  }
+
+  const prevFrame = activeAnimations.get(el);
+  if (prevFrame) cancelAnimationFrame(prevFrame);
+
+  const currentRaw = parseFloat(String(el.textContent).replace(/[^0-9.-]+/g, ""));
+  const start = Number.isFinite(currentRaw) ? currentRaw : 0;
+  const startTime = performance.now();
+
+  function step(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = start + (target - start) * eased;
+    el.textContent = formatter(current);
+    if (progress < 1) {
+      activeAnimations.set(el, requestAnimationFrame(step));
+    } else {
+      el.textContent = formatter(target);
+      activeAnimations.delete(el);
+    }
+  }
+
+  activeAnimations.set(el, requestAnimationFrame(step));
 }
 
 function updateKpiCards(kpis) {
@@ -19,12 +67,28 @@ function updateKpiCards(kpis) {
   const elSavings = document.getElementById("kpi-potential-savings");
   const elPredictions = document.getElementById("kpi-total-predictions");
 
-  if (elRecords) elRecords.textContent = kpis.total_records;
-  if (elSupplied) elSupplied.textContent = `${formatNumber(kpis.total_supplied)} units supplied`;
-  if (elWastePct) elWastePct.textContent = `${kpis.avg_wastage_pct}%`;
-  if (elCostLoss) elCostLoss.textContent = formatNumber(kpis.total_cost_loss);
-  if (elSavings) elSavings.textContent = `Est. savings: ${formatNumber(kpis.estimated_potential_savings)}`;
-  if (elPredictions) elPredictions.textContent = kpis.total_predictions;
+  animateNumericText(elRecords, kpis.total_records, (v) => Math.round(v).toLocaleString());
+  if (elSupplied) {
+    animateNumericText(elSupplied, kpis.total_supplied, (v) => `${formatNumber(v)} units supplied`);
+  }
+  animateNumericText(elWastePct, kpis.avg_wastage_pct, (v) => `${v.toFixed(2)}%`);
+  animateNumericText(elCostLoss, kpis.total_cost_loss, (v) => formatNumber(v));
+  if (elSavings) {
+    animateNumericText(elSavings, kpis.estimated_potential_savings, (v) => `Est. savings: ${formatNumber(v)}`);
+  }
+  animateNumericText(elPredictions, kpis.total_predictions, (v) => Math.round(v).toLocaleString());
+}
+
+function createTooltipConfig() {
+  return {
+    backgroundColor: "rgba(33, 37, 41, 0.94)",
+    titleColor: "#ffffff",
+    bodyColor: "#e2e8f0",
+    padding: 10,
+    cornerRadius: 8,
+    displayColors: true,
+    boxPadding: 4,
+  };
 }
 
 function renderTrendChart(trend) {
@@ -36,6 +100,15 @@ function renderTrendChart(trend) {
   const supplied = recent.map((d) => d.supplied);
   const wasted = recent.map((d) => d.wasted);
 
+  const ctx = canvas.getContext("2d");
+  const suppliedGrad = ctx.createLinearGradient(0, 0, 0, 280);
+  suppliedGrad.addColorStop(0, "rgba(13, 110, 253, 0.16)");
+  suppliedGrad.addColorStop(1, "rgba(13, 110, 253, 0.0)");
+
+  const wastedGrad = ctx.createLinearGradient(0, 0, 0, 280);
+  wastedGrad.addColorStop(0, "rgba(220, 53, 69, 0.24)");
+  wastedGrad.addColorStop(1, "rgba(220, 53, 69, 0.01)");
+
   if (trendChartInstance) trendChartInstance.destroy();
   trendChartInstance = new Chart(canvas, {
     type: "line",
@@ -46,16 +119,22 @@ function renderTrendChart(trend) {
           label: "Supplied",
           data: supplied,
           borderColor: "#0d6efd",
-          backgroundColor: "rgba(13, 110, 253, 0.1)",
-          tension: 0.3,
-          fill: false,
+          backgroundColor: suppliedGrad,
+          borderWidth: 2.5,
+          pointRadius: 2.5,
+          pointHoverRadius: 5,
+          tension: 0.35,
+          fill: true,
         },
         {
           label: "Wasted",
           data: wasted,
           borderColor: "#dc3545",
-          backgroundColor: "rgba(220, 53, 69, 0.15)",
-          tension: 0.3,
+          backgroundColor: wastedGrad,
+          borderWidth: 2.5,
+          pointRadius: 2.5,
+          pointHoverRadius: 5,
+          tension: 0.35,
           fill: true,
         },
       ],
@@ -63,8 +142,20 @@ function renderTrendChart(trend) {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { position: "top" } },
-      scales: { y: { beginAtZero: true } },
+      interaction: { mode: "index", intersect: false },
+      animation: { duration: 650, easing: "easeOutQuart" },
+      plugins: {
+        legend: { position: "top", labels: { usePointStyle: true, boxWidth: 8, padding: 14 } },
+        tooltip: createTooltipConfig(),
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: {
+          beginAtZero: true,
+          grid: { color: "rgba(15, 23, 42, 0.05)" },
+          border: { display: false },
+        },
+      },
     },
   });
 }
@@ -86,14 +177,21 @@ function renderSectorChart(bySector) {
         {
           data: losses,
           backgroundColor: colors.slice(0, labels.length),
-          borderWidth: 1,
+          borderColor: "#ffffff",
+          borderWidth: 2,
+          hoverOffset: 8,
         },
       ],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { position: "bottom" } },
+      cutout: "66%",
+      animation: { duration: 700, easing: "easeOutQuart" },
+      plugins: {
+        legend: { position: "bottom", labels: { usePointStyle: true, boxWidth: 8, padding: 12 } },
+        tooltip: createTooltipConfig(),
+      },
     },
   });
 }
@@ -114,9 +212,12 @@ function renderTopItemsChart(topItems) {
         {
           label: "Cost Loss",
           data: losses,
-          backgroundColor: "rgba(220, 53, 69, 0.75)",
+          backgroundColor: "rgba(220, 53, 69, 0.78)",
+          hoverBackgroundColor: "#dc3545",
           borderColor: "#dc3545",
           borderWidth: 1,
+          borderRadius: 6,
+          barThickness: 22,
         },
       ],
     },
@@ -124,8 +225,21 @@ function renderTopItemsChart(topItems) {
       indexAxis: "y",
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: { x: { beginAtZero: true } },
+      animation: { duration: 650, easing: "easeOutQuart" },
+      plugins: {
+        legend: { display: false },
+        tooltip: createTooltipConfig(),
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          grid: { color: "rgba(15, 23, 42, 0.05)" },
+          border: { display: false },
+        },
+        y: {
+          grid: { display: false },
+        },
+      },
     },
   });
 }
@@ -135,7 +249,7 @@ function renderTopItemsTable(topItems) {
   if (!tbody) return;
 
   if (!topItems.length) {
-    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No records match this filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">No records match this filter.</td></tr>';
     return;
   }
 
@@ -143,13 +257,21 @@ function renderTopItemsTable(topItems) {
     .map(
       (item) => `
       <tr>
-        <td class="fw-medium">${item.item_name}</td>
-        <td><span class="badge bg-light text-dark border">${item.sector}</span></td>
-        <td>${formatNumber(item.wasted)}</td>
-        <td class="text-danger fw-semibold">${formatNumber(item.cost_loss)}</td>
+        <td class="fw-medium">${escapeHtml(item.item_name)}</td>
+        <td><span class="soft-badge soft-badge-primary">${escapeHtml(item.sector)}</span></td>
+        <td class="tabular-nums">${formatNumber(item.wasted)}</td>
+        <td class="text-danger fw-semibold tabular-nums">${formatNumber(item.cost_loss)}</td>
       </tr>`
     )
     .join("");
+}
+
+function setDashboardLoading(isLoading) {
+  const kpiRow = document.getElementById("kpi-row");
+  if (kpiRow) kpiRow.classList.toggle("kpi-updating", isLoading);
+  document.querySelectorAll(".chart-wrapper").forEach((el) => {
+    el.style.opacity = isLoading ? "0.55" : "1";
+  });
 }
 
 async function loadDashboardData() {
@@ -165,15 +287,20 @@ async function loadDashboardData() {
     params.set("days", daysEl.value);
   }
 
-  const resp = await fetch(`/api/summary?${params.toString()}`);
-  if (!resp.ok) return;
-  const data = await resp.json();
+  setDashboardLoading(true);
+  try {
+    const resp = await fetch(`/api/summary?${params.toString()}`);
+    if (!resp.ok) return;
+    const data = await resp.json();
 
-  updateKpiCards(data.kpis);
-  renderTrendChart(data.trend);
-  renderSectorChart(data.by_sector);
-  renderTopItemsChart(data.top_items);
-  renderTopItemsTable(data.top_items);
+    updateKpiCards(data.kpis);
+    renderTrendChart(data.trend);
+    renderSectorChart(data.by_sector);
+    renderTopItemsChart(data.top_items);
+    renderTopItemsTable(data.top_items);
+  } finally {
+    setDashboardLoading(false);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
