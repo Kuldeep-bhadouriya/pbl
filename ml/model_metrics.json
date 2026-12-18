@@ -1,0 +1,23 @@
+{
+  "best_model": "Random Forest",
+  "dataset_rows": 800,
+  "train_rows": 640,
+  "test_rows": 160,
+  "models": {
+    "Linear Regression": {
+      "mae": 14.651,
+      "rmse": 18.521,
+      "r2": 0.8854
+    },
+    "Decision Tree": {
+      "mae": 11.988,
+      "rmse": 17.811,
+      "r2": 0.894
+    },
+    "Random Forest": {
+      "mae": 10.861,
+      "rmse": 16.031,
+      "r2": 0.9141
+    }
+  }
+}

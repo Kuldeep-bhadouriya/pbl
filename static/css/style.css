@@ -1,0 +1,57 @@
+/* Custom styles and print layout for AI-Driven Wastage Reduction Model */
+
+body {
+  background-color: #f4f6f9;
+}
+
+.kpi-card {
+  border: 0;
+  border-left: 4px solid #0d6efd;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}
+
+.kpi-card.kpi-danger {
+  border-left-color: #dc3545;
+}
+
+.kpi-card.kpi-success {
+  border-left-color: #198754;
+}
+
+.kpi-card.kpi-warning {
+  border-left-color: #ffc107;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 290px;
+  width: 100%;
+}
+
+.mini-chart-wrapper {
+  position: relative;
+  height: 180px;
+  width: 100%;
+}
+
+@media print {
+  .no-print,
+  nav.navbar,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #dee2e6 !important;
+  }
+}

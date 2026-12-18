@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}AI Predictor - AI Wastage Reduction{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-2">AI Wastage Forecast Simulator</h5>
+        <p class="text-muted small mb-3">Select a quick demo scenario or enter custom parameters.</p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button type="button" class="btn btn-outline-danger btn-sm preset-btn"
+            data-sector="Food" data-item="Fresh Vegetables" data-supplied="500" data-storage="7" data-temp="15.0" data-cost="45.0">
+            High-Risk Food
+          </button>
+          <button type="button" class="btn btn-outline-warning btn-sm preset-btn"
+            data-sector="Energy" data-item="HVAC Electricity (kWh)" data-supplied="550" data-storage="0" data-temp="33.0" data-cost="9.0">
+            Peak HVAC Energy
+          </button>
+          <button type="button" class="btn btn-outline-success btn-sm preset-btn"
+            data-sector="Retail" data-item="Packaged Snacks" data-supplied="220" data-storage="10" data-temp="23.0" data-cost="25.0">
+            Healthy Retail
+          </button>
+        </div>
+
+        <form method="POST" id="predict-form" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Target Date</label>
+            <input type="date" name="date" value="{{ form_data.date }}" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Sector</label>
+            <select name="sector" id="pred-sector" class="form-select" required>
+              {% for sec in sectors %}
+                <option value="{{ sec }}" {% if form_data.sector == sec %}selected{% endif %}>{{ sec }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Item / Resource Name</label>
+            <input type="text" name="item_name" id="pred-item" list="item-suggestions" value="{{ form_data.item_name }}" class="form-control" required>
+            <datalist id="item-suggestions">
+              <option value="Fresh Vegetables">
+              <option value="Dairy Products">
+              <option value="Bakery Items">
+              <option value="Packaged Snacks">
+              <option value="Apparel Stock">
+              <option value="Personal Care">
+              <option value="HVAC Electricity (kWh)">
+              <option value="Lighting Power (kWh)">
+              <option value="Raw Steel Sheets">
+              <option value="Packaging Film">
+            </datalist>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Planned Quantity Supplied</label>
+            <input type="number" step="0.01" min="0.01" name="quantity_supplied" id="pred-supplied" value="{{ form_data.quantity_supplied }}" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Expected Storage Days</label>
+            <input type="number" step="1" min="0" name="storage_days" id="pred-storage" value="{{ form_data.storage_days }}" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Temperature (°C)</label>
+            <input type="number" step="0.1" name="temperature_c" id="pred-temp" value="{{ form_data.temperature_c }}" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Unit Cost</label>
+            <input type="number" step="0.01" min="0" name="unit_cost" id="pred-cost" value="{{ form_data.unit_cost }}" class="form-control" required>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary w-100">Predict Wastage & Generate Tips</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    {% if result %}
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="card-title mb-0">Prediction Result: {{ result.item_name }}</h5>
+            <span class="badge fs-6 {% if result.risk_level == 'High' %}bg-danger{% elif result.risk_level == 'Medium' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+              {{ result.risk_level }} Risk
+            </span>
+          </div>
+          <div class="row g-3 align-items-center mb-3">
+            <div class="col-md-7">
+              <div class="row g-2">
+                <div class="col-6">
+                  <div class="border rounded p-2 text-center bg-light">
+                    <div class="small text-muted">Predicted Waste</div>
+                    <div class="fw-bold fs-5">{{ result.predicted_waste }}</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="border rounded p-2 text-center bg-light">
+                    <div class="small text-muted">Wastage %</div>
+                    <div class="fw-bold fs-5">{{ result.wastage_pct }}%</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="border rounded p-2 text-center bg-light">
+                    <div class="small text-muted">Est. Cost Loss</div>
+                    <div class="fw-bold fs-5 text-danger">{{ "%.2f"|format(result.estimated_cost_loss) }}</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="border rounded p-2 text-center bg-light">
+                    <div class="small text-muted">Potential Savings</div>
+                    <div class="fw-bold fs-5 text-success">{{ "%.2f"|format(result.potential_savings) }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="mini-chart-wrapper">
+                <canvas id="predictionSplitChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <h6>Actionable Optimization Recommendations</h6>
+          <ul class="list-group list-group-flush">
+            {% for tip in result.recommendations %}
+              <li class="list-group-item px-0">{{ tip }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% else %}
+      <div class="card shadow-sm h-100 d-flex align-items-center justify-content-center p-5 text-muted text-center">
+        <div>
+          <h5>Ready to Forecast</h5>
+          <p class="mb-0">Choose a quick scenario or enter custom parameters to predict future wastage and view reduction strategies.</p>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("pred-sector").value = btn.dataset.sector;
+      document.getElementById("pred-item").value = btn.dataset.item;
+      document.getElementById("pred-supplied").value = btn.dataset.supplied;
+      document.getElementById("pred-storage").value = btn.dataset.storage;
+      document.getElementById("pred-temp").value = btn.dataset.temp;
+      document.getElementById("pred-cost").value = btn.dataset.cost;
+    });
+  });
+
+  {% if result %}
+  const splitCanvas = document.getElementById("predictionSplitChart");
+  if (splitCanvas && typeof Chart !== "undefined") {
+    new Chart(splitCanvas, {
+      type: "doughnut",
+      data: {
+        labels: ["Predicted Used", "Predicted Wasted"],
+        datasets: [{
+          data: [{{ result.predicted_used }}, {{ result.predicted_waste }}],
+          backgroundColor: ["#198754", "#dc3545"]
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "bottom" } }
+      }
+    });
+  }
+  {% endif %}
+</script>
+{% endblock %}

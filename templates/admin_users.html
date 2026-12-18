@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Manage Users - AI Wastage Reduction{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4 class="card-title mb-3">User Role Management (Admin)</h4>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Update Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="badge bg-secondary text-uppercase">{{ u.role }}</span></td>
+            <td>
+              <form method="POST" class="d-flex gap-2">
+                <input type="hidden" name="user_id" value="{{ u.id }}">
+                <select name="role" class="form-select form-select-sm" style="max-width: 150px;">
+                  <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>admin</option>
+                  <option value="user" {% if u.role == 'user' %}selected{% endif %}>user</option>
+                  <option value="management" {% if u.role == 'management' %}selected{% endif %}>management</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

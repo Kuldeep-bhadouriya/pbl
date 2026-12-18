@@ -1,0 +1,801 @@
+date,sector,item_name,quantity_supplied,quantity_used,quantity_wasted,storage_days,temperature_c,unit_cost
+2026-01-01,Manufacturing,Raw Steel Sheets,434.3,325.17,109.13,20,28.4,341.93
+2026-01-01,Retail,Personal Care,542.9,426.75,116.15,20,30.9,122.28
+2026-01-01,Food,Dairy Products,555.6,361.64,193.96,7,7.2,60.95
+2026-01-03,Energy,Lighting Power (kWh),583.1,412.87,170.23,0,21.4,7.48
+2026-01-03,Energy,HVAC Electricity (kWh),161.3,136.81,24.49,0,26.3,8.59
+2026-01-04,Retail,Packaged Snacks,346.4,319.77,26.63,19,27.3,23.24
+2026-01-04,Retail,Personal Care,310.0,285.47,24.53,23,26.0,135.55
+2026-01-04,Energy,HVAC Electricity (kWh),293.4,260.05,33.35,0,26.4,9.77
+2026-01-05,Retail,Personal Care,421.3,348.57,72.73,27,23.5,109.55
+2026-01-05,Manufacturing,Raw Steel Sheets,255.5,197.72,57.78,21,17.1,315.66
+2026-01-05,Retail,Packaged Snacks,88.1,80.45,7.65,19,20.1,23.61
+2026-01-07,Manufacturing,Raw Steel Sheets,557.0,384.17,172.83,18,22.6,295.41
+2026-01-07,Food,Bakery Items,535.2,318.49,216.71,8,24.3,32.79
+2026-01-07,Energy,Lighting Power (kWh),118.1,105.69,12.41,0,21.9,7.4
+2026-01-08,Manufacturing,Packaging Film,399.6,282.89,116.71,16,30.4,79.72
+2026-01-08,Retail,Personal Care,236.9,204.14,32.76,25,20.2,127.69
+2026-01-08,Manufacturing,Raw Steel Sheets,121.9,97.74,24.16,21,29.5,280.75
+2026-01-08,Energy,Lighting Power (kWh),297.7,271.33,26.37,0,24.6,8.85
+2026-01-08,Retail,Personal Care,453.7,352.16,101.54,27,26.8,109.86
+2026-01-08,Manufacturing,Packaging Film,495.0,376.29,118.71,11,23.5,89.67
+2026-01-09,Manufacturing,Packaging Film,594.3,394.02,200.28,12,27.7,77.6
+2026-01-09,Manufacturing,Raw Steel Sheets,131.6,118.43,13.17,16,23.8,283.21
+2026-01-10,Energy,Lighting Power (kWh),477.7,370.78,106.92,0,27.8,8.99
+2026-01-10,Retail,Personal Care,262.6,247.18,15.42,24,23.5,132.58
+2026-01-10,Manufacturing,Packaging Film,266.5,218.42,48.08,15,28.7,89.95
+2026-01-10,Retail,Packaged Snacks,595.3,407.59,187.71,22,19.7,28.14
+2026-01-11,Energy,Lighting Power (kWh),204.0,167.43,36.57,0,14.5,7.31
+2026-01-11,Energy,Lighting Power (kWh),441.7,367.72,73.98,0,26.1,8.82
+2026-01-11,Energy,Lighting Power (kWh),350.5,305.84,44.66,0,22.7,7.39
+2026-01-12,Energy,Lighting Power (kWh),567.2,423.92,143.28,0,25.6,8.18
+2026-01-12,Energy,HVAC Electricity (kWh),364.6,307.06,57.54,0,30.6,9.24
+2026-01-12,Food,Bakery Items,339.1,238.86,100.24,4,12.4,36.0
+2026-01-13,Retail,Apparel Stock,324.1,268.32,55.78,32,18.8,507.05
+2026-01-13,Energy,Lighting Power (kWh),258.2,224.79,33.41,0,28.5,8.19
+2026-01-13,Retail,Apparel Stock,110.6,92.99,17.61,31,24.9,411.62
+2026-01-13,Manufacturing,Raw Steel Sheets,220.6,183.47,37.13,20,27.0,301.95
+2026-01-13,Manufacturing,Raw Steel Sheets,599.5,443.77,155.73,13,26.6,276.78
+2026-01-14,Energy,Lighting Power (kWh),137.6,124.05,13.55,0,24.9,7.79
+2026-01-15,Food,Dairy Products,493.6,325.24,168.36,7,10.6,62.88
+2026-01-15,Food,Bakery Items,96.3,75.36,20.94,1,14.7,36.93
+2026-01-15,Manufacturing,Raw Steel Sheets,269.5,250.13,19.37,13,24.7,320.93
+2026-01-16,Manufacturing,Raw Steel Sheets,389.8,335.42,54.38,13,30.8,335.54
+2026-01-16,Food,Fresh Vegetables,400.4,326.39,74.01,3,11.2,46.94
+2026-01-16,Retail,Personal Care,82.4,74.07,8.33,24,21.3,128.41
+2026-01-16,Food,Dairy Products,146.7,123.44,23.26,7,5.3,68.08
+2026-01-17,Manufacturing,Packaging Film,311.2,252.52,58.68,14,19.1,78.03
+2026-01-17,Manufacturing,Raw Steel Sheets,87.6,68.2,19.4,19,17.0,334.24
+2026-01-17,Food,Bakery Items,408.4,310.0,98.4,2,20.8,37.79
+2026-01-18,Food,Fresh Vegetables,205.0,153.06,51.94,8,8.9,42.88
+2026-01-18,Retail,Personal Care,330.9,289.22,41.68,26,25.3,133.56
+2026-01-18,Retail,Personal Care,357.4,334.31,23.09,20,27.5,121.69
+2026-01-18,Retail,Apparel Stock,214.9,201.8,13.1,25,18.5,512.92
+2026-01-18,Retail,Packaged Snacks,439.0,345.26,93.74,24,25.7,24.06
+2026-01-19,Energy,HVAC Electricity (kWh),595.0,408.29,186.71,0,29.2,9.57
+2026-01-19,Energy,HVAC Electricity (kWh),216.2,192.89,23.31,0,28.1,8.97
+2026-01-19,Retail,Apparel Stock,351.2,314.12,37.08,26,28.7,439.37
+2026-01-19,Manufacturing,Raw Steel Sheets,80.9,72.05,8.85,16,29.2,334.71
+2026-01-19,Retail,Packaged Snacks,313.7,286.03,27.67,20,28.4,26.05
+2026-01-19,Food,Bakery Items,461.8,306.42,155.38,3,26.7,38.14
+2026-01-20,Food,Fresh Vegetables,526.4,346.41,179.99,8,2.1,40.51
+2026-01-20,Energy,HVAC Electricity (kWh),178.2,157.13,21.07,0,28.4,10.24
+2026-01-20,Food,Bakery Items,86.5,72.32,14.18,2,24.2,37.69
+2026-01-20,Energy,HVAC Electricity (kWh),503.8,368.61,135.19,0,34.7,9.81
+2026-01-21,Food,Fresh Vegetables,494.2,319.39,174.81,9,4.3,43.27
+2026-01-21,Energy,HVAC Electricity (kWh),276.1,241.57,34.53,0,29.3,8.39
+2026-01-21,Energy,HVAC Electricity (kWh),482.7,357.85,124.85,0,24.6,8.35
+2026-01-21,Energy,Lighting Power (kWh),487.2,366.33,120.87,0,31.4,8.15
+2026-01-22,Manufacturing,Raw Steel Sheets,288.2,253.4,34.8,17,27.5,344.15
+2026-01-22,Energy,Lighting Power (kWh),128.8,115.38,13.42,0,26.0,8.95
+2026-01-22,Retail,Apparel Stock,323.5,286.02,37.48,28,28.0,455.69
+2026-01-23,Manufacturing,Packaging Film,124.1,110.62,13.48,10,21.1,96.15
+2026-01-25,Energy,HVAC Electricity (kWh),466.6,330.32,136.28,0,18.2,9.22
+2026-01-25,Retail,Apparel Stock,375.4,316.74,58.66,27,27.4,499.12
+2026-01-25,Manufacturing,Packaging Film,573.8,410.13,163.67,10,21.2,86.03
+2026-01-25,Energy,Lighting Power (kWh),117.0,101.65,15.35,0,20.5,8.57
+2026-01-25,Energy,Lighting Power (kWh),88.2,77.06,11.14,0,22.4,8.7
+2026-01-26,Retail,Personal Care,307.7,267.62,40.08,25,30.7,124.59
+2026-01-26,Food,Bakery Items,148.2,120.53,27.67,3,24.2,34.98
+2026-01-27,Manufacturing,Raw Steel Sheets,424.3,359.05,65.25,16,26.6,340.49
+2026-01-27,Retail,Apparel Stock,386.9,314.72,72.18,30,23.4,501.0
+2026-01-27,Energy,HVAC Electricity (kWh),549.2,396.11,153.09,0,29.6,10.23
+2026-01-27,Energy,Lighting Power (kWh),511.5,404.99,106.51,0,23.0,8.72
+2026-01-27,Manufacturing,Raw Steel Sheets,564.2,415.29,148.91,16,27.0,344.78
+2026-01-27,Retail,Apparel Stock,562.8,395.41,167.39,32,22.6,464.83
+2026-01-27,Food,Bakery Items,308.2,250.24,57.96,3,26.2,32.32
+2026-01-28,Food,Fresh Vegetables,129.2,98.78,30.42,7,-0.3,47.42
+2026-01-28,Food,Dairy Products,410.9,295.68,115.22,8,5.5,56.18
+2026-01-28,Retail,Apparel Stock,571.1,392.31,178.79,32,17.7,412.76
+2026-01-28,Retail,Personal Care,107.0,94.8,12.2,22,16.1,133.31
+2026-01-28,Manufacturing,Packaging Film,113.2,93.98,19.22,16,23.8,92.61
+2026-01-29,Manufacturing,Packaging Film,472.9,349.06,123.84,14,23.5,94.07
+2026-01-29,Energy,HVAC Electricity (kWh),247.2,212.77,34.43,0,32.4,9.83
+2026-01-29,Energy,HVAC Electricity (kWh),556.7,407.64,149.06,0,29.7,10.19
+2026-01-29,Retail,Personal Care,356.3,295.03,61.27,26,23.6,109.08
+2026-01-29,Energy,HVAC Electricity (kWh),126.9,111.54,15.36,0,32.6,8.89
+2026-01-30,Food,Fresh Vegetables,512.8,353.01,159.79,5,6.5,43.74
+2026-01-30,Food,Dairy Products,328.5,248.92,79.58,9,5.6,62.89
+2026-01-30,Retail,Packaged Snacks,527.0,389.15,137.85,22,18.8,24.01
+2026-01-31,Retail,Packaged Snacks,442.0,388.38,53.62,17,20.7,25.48
+2026-01-31,Food,Bakery Items,566.9,348.36,218.54,1,15.4,36.57
+2026-01-31,Energy,HVAC Electricity (kWh),313.8,276.92,36.88,0,29.2,8.55
+2026-02-01,Food,Fresh Vegetables,458.5,320.79,137.71,3,11.6,45.69
+2026-02-02,Energy,Lighting Power (kWh),383.8,332.1,51.7,0,21.1,7.79
+2026-02-02,Manufacturing,Packaging Film,506.3,366.72,139.58,15,25.8,97.68
+2026-02-03,Retail,Apparel Stock,357.3,292.55,64.75,31,27.3,406.59
+2026-02-03,Food,Dairy Products,334.5,296.66,37.84,1,7.1,65.71
+2026-02-03,Food,Fresh Vegetables,560.1,400.2,159.9,2,6.3,46.37
+2026-02-03,Manufacturing,Packaging Film,210.1,171.29,38.81,16,25.8,80.76
+2026-02-04,Food,Fresh Vegetables,342.4,277.0,65.4,6,6.4,50.08
+2026-02-04,Manufacturing,Raw Steel Sheets,585.1,400.01,185.09,17,29.9,290.32
+2026-02-04,Food,Fresh Vegetables,476.4,347.14,129.26,3,9.8,48.92
+2026-02-05,Retail,Apparel Stock,241.7,214.79,26.91,30,25.1,484.36
+2026-02-05,Energy,Lighting Power (kWh),166.2,152.2,14.0,0,24.2,8.95
+2026-02-05,Manufacturing,Packaging Film,489.2,370.2,119.0,12,21.7,81.74
+2026-02-05,Manufacturing,Packaging Film,243.5,222.45,21.05,10,23.5,89.38
+2026-02-05,Retail,Packaged Snacks,422.9,344.19,78.71,23,24.6,23.17
+2026-02-06,Manufacturing,Packaging Film,499.3,339.28,160.02,15,20.4,78.5
+2026-02-07,Retail,Apparel Stock,507.2,380.71,126.49,27,14.1,489.77
+2026-02-07,Retail,Packaged Snacks,424.7,345.55,79.15,21,30.0,24.29
+2026-02-07,Food,Bakery Items,585.1,339.58,245.52,4,22.5,36.83
+2026-02-08,Retail,Packaged Snacks,131.1,110.39,20.71,25,22.6,27.01
+2026-02-08,Food,Fresh Vegetables,493.3,338.86,154.44,3,7.8,43.92
+2026-02-09,Energy,Lighting Power (kWh),476.8,376.96,99.84,0,21.8,8.2
+2026-02-09,Food,Fresh Vegetables,451.1,296.6,154.5,8,-0.5,44.34
+2026-02-09,Retail,Personal Care,165.1,142.1,23.0,27,26.7,114.23
+2026-02-10,Retail,Personal Care,294.2,272.43,21.77,24,25.1,115.38
+2026-02-11,Food,Dairy Products,290.6,226.08,64.52,9,5.9,68.62
+2026-02-11,Energy,Lighting Power (kWh),142.3,121.48,20.82,0,17.9,7.38
+2026-02-13,Food,Fresh Vegetables,82.1,60.88,21.22,10,5.6,51.67
+2026-02-13,Food,Fresh Vegetables,115.1,95.1,20.0,6,8.0,40.51
+2026-02-14,Retail,Personal Care,95.9,89.19,6.71,19,18.0,136.69
+2026-02-14,Food,Bakery Items,554.5,313.84,240.66,7,16.8,35.61
+2026-02-14,Manufacturing,Packaging Film,145.5,117.99,27.51,15,19.1,80.18
+2026-02-14,Food,Fresh Vegetables,495.6,333.56,162.04,3,11.6,45.16
+2026-02-15,Energy,Lighting Power (kWh),231.9,216.3,15.6,0,22.6,8.37
+2026-02-15,Food,Bakery Items,369.5,290.48,79.02,1,21.7,40.04
+2026-02-15,Food,Fresh Vegetables,425.9,282.51,143.39,9,7.6,43.46
+2026-02-15,Retail,Packaged Snacks,551.0,396.88,154.12,25,24.2,27.81
+2026-02-15,Food,Bakery Items,563.5,359.33,204.17,1,20.6,36.45
+2026-02-16,Retail,Packaged Snacks,241.0,211.98,29.02,23,25.3,28.27
+2026-02-16,Retail,Personal Care,254.9,238.32,16.58,23,25.9,108.35
+2026-02-17,Retail,Personal Care,386.6,325.23,61.37,26,22.5,119.78
+2026-02-17,Manufacturing,Packaging Film,151.5,122.25,29.25,14,30.2,77.81
+2026-02-18,Energy,Lighting Power (kWh),441.5,355.99,85.51,0,22.0,7.56
+2026-02-18,Manufacturing,Packaging Film,393.8,307.8,86.0,13,32.0,84.18
+2026-02-18,Retail,Apparel Stock,278.1,261.5,16.6,28,21.1,475.91
+2026-02-18,Manufacturing,Packaging Film,576.2,384.48,191.72,13,28.4,94.91
+2026-02-18,Food,Dairy Products,195.3,168.05,27.25,5,5.3,68.12
+2026-02-19,Retail,Packaged Snacks,469.3,347.84,121.46,25,24.7,28.08
+2026-02-19,Energy,Lighting Power (kWh),419.3,350.76,68.54,0,29.7,9.03
+2026-02-20,Manufacturing,Raw Steel Sheets,544.4,419.63,124.77,15,26.4,277.21
+2026-02-21,Retail,Personal Care,477.2,406.17,71.03,23,25.9,122.76
+2026-02-21,Food,Fresh Vegetables,345.8,275.15,70.65,3,5.7,50.35
+2026-02-22,Retail,Packaged Snacks,221.9,209.91,11.99,20,26.5,24.39
+2026-02-22,Retail,Personal Care,524.1,418.34,105.76,21,28.4,122.69
+2026-02-22,Food,Bakery Items,114.8,92.03,22.77,1,24.8,32.2
+2026-02-22,Retail,Packaged Snacks,208.5,186.37,22.13,20,31.5,24.36
+2026-02-22,Food,Dairy Products,168.7,140.94,27.76,3,2.2,59.2
+2026-02-22,Manufacturing,Raw Steel Sheets,503.5,368.82,134.68,19,21.8,290.72
+2026-02-22,Food,Bakery Items,491.1,296.04,195.06,8,21.1,38.04
+2026-02-23,Retail,Personal Care,423.2,385.44,37.76,20,21.2,125.98
+2026-02-23,Retail,Packaged Snacks,244.5,229.81,14.69,18,25.0,24.22
+2026-02-23,Energy,HVAC Electricity (kWh),382.5,318.41,64.09,0,27.2,10.01
+2026-02-23,Energy,Lighting Power (kWh),100.6,87.47,13.13,0,18.7,7.68
+2026-02-24,Energy,Lighting Power (kWh),414.8,342.16,72.64,0,30.1,8.09
+2026-02-24,Energy,Lighting Power (kWh),234.4,197.56,36.84,0,30.9,9.03
+2026-02-24,Food,Dairy Products,427.9,287.32,140.58,9,10.5,59.89
+2026-02-25,Energy,Lighting Power (kWh),242.3,211.31,30.99,0,19.8,9.13
+2026-02-25,Manufacturing,Raw Steel Sheets,94.7,82.52,12.18,13,18.7,291.19
+2026-02-26,Food,Dairy Products,507.3,333.11,174.19,4,-8.4,61.54
+2026-02-26,Retail,Packaged Snacks,117.1,109.99,7.11,17,29.1,23.33
+2026-02-26,Retail,Personal Care,591.8,374.51,217.29,27,19.0,127.15
+2026-02-28,Energy,HVAC Electricity (kWh),107.8,94.53,13.27,0,30.1,9.63
+2026-03-01,Manufacturing,Packaging Film,577.1,422.35,154.75,9,22.2,80.7
+2026-03-01,Food,Dairy Products,253.7,204.97,48.73,5,6.2,56.72
+2026-03-01,Manufacturing,Packaging Film,481.4,356.81,124.59,13,24.4,88.98
+2026-03-01,Manufacturing,Raw Steel Sheets,235.5,216.61,18.89,15,23.2,324.64
+2026-03-01,Manufacturing,Packaging Film,431.7,363.54,68.16,11,26.2,87.09
+2026-03-01,Energy,HVAC Electricity (kWh),509.9,381.38,128.52,0,29.2,9.06
+2026-03-01,Energy,Lighting Power (kWh),214.0,188.31,25.69,0,21.9,7.45
+2026-03-02,Energy,Lighting Power (kWh),125.4,114.21,11.19,0,21.7,8.36
+2026-03-02,Energy,HVAC Electricity (kWh),558.6,396.47,162.13,0,33.2,10.21
+2026-03-02,Energy,Lighting Power (kWh),572.4,388.83,183.57,0,32.5,7.99
+2026-03-02,Energy,HVAC Electricity (kWh),367.8,302.93,64.87,0,33.0,10.21
+2026-03-03,Energy,HVAC Electricity (kWh),232.0,202.51,29.49,0,33.5,9.69
+2026-03-03,Energy,Lighting Power (kWh),140.0,114.15,25.85,0,14.9,7.44
+2026-03-03,Energy,HVAC Electricity (kWh),192.6,169.07,23.53,0,24.5,10.15
+2026-03-03,Energy,HVAC Electricity (kWh),426.4,339.01,87.39,0,28.2,10.21
+2026-03-04,Energy,HVAC Electricity (kWh),374.0,299.66,74.34,0,32.7,8.61
+2026-03-04,Food,Dairy Products,248.4,210.95,37.45,5,6.5,66.09
+2026-03-04,Food,Dairy Products,246.6,186.47,60.13,8,0.8,54.83
+2026-03-05,Manufacturing,Packaging Film,226.1,179.54,46.56,17,20.7,86.24
+2026-03-05,Food,Bakery Items,189.1,143.54,45.56,6,22.0,34.08
+2026-03-05,Energy,Lighting Power (kWh),267.5,237.83,29.67,0,21.9,7.61
+2026-03-06,Food,Fresh Vegetables,134.2,110.79,23.41,5,10.4,45.12
+2026-03-06,Retail,Personal Care,446.5,373.7,72.8,25,22.6,119.59
+2026-03-07,Food,Fresh Vegetables,371.2,296.19,75.01,3,7.3,49.82
+2026-03-07,Retail,Packaged Snacks,326.5,289.43,37.07,20,29.0,26.08
+2026-03-07,Food,Dairy Products,550.7,354.52,196.18,7,2.6,63.88
+2026-03-08,Food,Fresh Vegetables,419.6,291.02,128.58,7,4.7,49.26
+2026-03-09,Food,Dairy Products,494.7,317.45,177.25,8,10.3,64.48
+2026-03-09,Manufacturing,Packaging Film,594.9,387.73,207.17,17,26.2,90.08
+2026-03-10,Manufacturing,Packaging Film,382.2,291.92,90.28,15,20.0,93.59
+2026-03-11,Retail,Personal Care,474.3,379.97,94.33,22,28.2,120.42
+2026-03-11,Retail,Packaged Snacks,542.2,404.8,137.4,23,24.5,23.91
+2026-03-11,Manufacturing,Raw Steel Sheets,206.7,189.98,16.72,13,22.3,317.82
+2026-03-11,Manufacturing,Raw Steel Sheets,244.9,201.98,42.92,20,30.2,291.82
+2026-03-12,Manufacturing,Raw Steel Sheets,95.4,79.31,16.09,19,23.6,337.17
+2026-03-12,Manufacturing,Packaging Film,394.0,314.87,79.13,12,28.2,93.59
+2026-03-12,Manufacturing,Raw Steel Sheets,599.4,343.67,255.73,20,13.6,336.73
+2026-03-13,Food,Fresh Vegetables,139.2,115.56,23.64,4,4.1,49.06
+2026-03-13,Energy,Lighting Power (kWh),360.4,298.64,61.76,0,20.9,7.97
+2026-03-13,Manufacturing,Packaging Film,402.3,324.65,77.65,13,25.3,86.95
+2026-03-14,Retail,Personal Care,581.1,394.88,186.22,26,18.8,125.83
+2026-03-14,Retail,Apparel Stock,247.5,222.39,25.11,29,19.1,508.41
+2026-03-14,Retail,Packaged Snacks,491.8,376.76,115.04,22,23.2,25.24
+2026-03-15,Manufacturing,Packaging Film,227.5,204.46,23.04,10,25.4,83.39
+2026-03-15,Energy,HVAC Electricity (kWh),171.9,144.66,27.24,0,23.2,10.18
+2026-03-15,Energy,Lighting Power (kWh),209.2,180.12,29.08,0,16.5,7.52
+2026-03-15,Food,Dairy Products,378.9,297.73,81.17,1,-3.5,63.21
+2026-03-15,Manufacturing,Raw Steel Sheets,427.6,321.14,106.46,18,18.4,327.37
+2026-03-15,Retail,Packaged Snacks,515.4,395.34,120.06,20,26.8,22.95
+2026-03-16,Manufacturing,Packaging Film,198.4,169.49,28.91,13,28.9,83.0
+2026-03-16,Energy,Lighting Power (kWh),562.0,411.03,150.97,0,28.5,7.42
+2026-03-17,Energy,HVAC Electricity (kWh),421.1,329.42,91.68,0,22.0,9.48
+2026-03-17,Energy,HVAC Electricity (kWh),490.3,368.29,122.01,0,25.7,9.48
+2026-03-18,Food,Dairy Products,560.1,366.39,193.71,7,7.4,54.81
+2026-03-18,Retail,Personal Care,520.3,422.9,97.4,21,25.5,109.05
+2026-03-18,Food,Dairy Products,96.1,74.75,21.35,8,8.1,65.2
+2026-03-18,Manufacturing,Packaging Film,402.5,304.51,97.99,14,27.4,76.85
+2026-03-18,Food,Fresh Vegetables,523.4,331.03,192.37,6,17.5,43.86
+2026-03-18,Energy,HVAC Electricity (kWh),162.9,144.0,18.9,0,25.8,8.71
+2026-03-18,Food,Fresh Vegetables,201.0,171.96,29.04,4,5.3,43.05
+2026-03-19,Food,Bakery Items,523.9,317.45,206.45,7,20.3,38.71
+2026-03-19,Energy,HVAC Electricity (kWh),176.7,153.7,23.0,0,29.5,9.42
+2026-03-19,Retail,Apparel Stock,295.0,248.55,46.45,29,27.8,433.88
+2026-03-20,Manufacturing,Raw Steel Sheets,220.8,195.89,24.91,16,27.9,293.61
+2026-03-20,Retail,Personal Care,436.7,375.78,60.92,21,20.5,110.33
+2026-03-21,Retail,Apparel Stock,271.1,252.32,18.78,26,26.9,441.84
+2026-03-21,Manufacturing,Packaging Film,225.3,197.99,27.31,9,18.2,84.55
+2026-03-21,Manufacturing,Raw Steel Sheets,176.5,163.23,13.27,13,22.7,315.62
+2026-03-21,Retail,Apparel Stock,267.9,237.77,30.13,28,18.5,469.34
+2026-03-23,Retail,Packaged Snacks,379.2,291.62,87.58,23,16.0,27.78
+2026-03-23,Energy,Lighting Power (kWh),171.7,154.51,17.19,0,23.8,8.3
+2026-03-24,Food,Fresh Vegetables,154.5,124.55,29.95,5,0.1,42.13
+2026-03-24,Energy,HVAC Electricity (kWh),335.2,302.3,32.9,0,29.9,9.39
+2026-03-25,Retail,Apparel Stock,359.9,317.39,42.51,29,20.8,486.33
+2026-03-26,Energy,HVAC Electricity (kWh),111.4,98.43,12.97,0,30.3,9.56
+2026-03-26,Manufacturing,Raw Steel Sheets,298.2,257.0,41.2,18,29.5,272.18
+2026-03-26,Food,Bakery Items,193.7,152.53,41.17,3,24.6,40.05
+2026-03-26,Retail,Packaged Snacks,484.3,397.32,86.98,19,24.0,23.4
+2026-03-27,Retail,Apparel Stock,325.4,310.1,15.3,26,23.0,458.12
+2026-03-27,Retail,Personal Care,102.0,87.03,14.97,27,21.0,124.41
+2026-03-27,Energy,HVAC Electricity (kWh),446.7,333.46,113.24,0,21.2,9.37
+2026-03-27,Energy,HVAC Electricity (kWh),285.9,247.93,37.97,0,26.5,9.27
+2026-03-27,Energy,HVAC Electricity (kWh),250.5,215.26,35.24,0,24.6,9.5
+2026-03-28,Retail,Personal Care,464.3,354.36,109.94,27,28.0,114.6
+2026-03-28,Retail,Personal Care,126.2,112.74,13.46,26,22.6,109.69
+2026-03-28,Food,Bakery Items,352.0,241.96,110.04,7,23.7,39.91
+2026-03-28,Energy,HVAC Electricity (kWh),178.5,153.52,24.98,0,29.7,10.27
+2026-03-28,Retail,Apparel Stock,82.1,71.33,10.77,32,21.6,432.73
+2026-03-29,Energy,Lighting Power (kWh),158.5,144.81,13.69,0,26.5,9.0
+2026-03-30,Manufacturing,Raw Steel Sheets,503.3,390.32,112.98,16,23.0,271.7
+2026-03-31,Food,Fresh Vegetables,356.3,261.22,95.08,5,16.7,43.1
+2026-03-31,Food,Dairy Products,553.1,338.58,214.52,9,6.7,60.44
+2026-04-01,Retail,Apparel Stock,144.4,131.96,12.44,27,18.0,412.9
+2026-04-02,Retail,Personal Care,362.0,320.98,41.02,24,22.2,115.6
+2026-04-03,Energy,HVAC Electricity (kWh),547.2,394.49,152.71,0,28.2,9.69
+2026-04-03,Manufacturing,Raw Steel Sheets,253.9,220.83,33.07,17,25.0,335.46
+2026-04-03,Food,Dairy Products,128.5,104.03,24.47,7,0.8,54.51
+2026-04-03,Manufacturing,Packaging Film,256.5,228.71,27.79,9,19.6,78.6
+2026-04-04,Food,Dairy Products,302.5,258.95,43.55,1,7.2,66.61
+2026-04-04,Energy,Lighting Power (kWh),221.0,181.06,39.94,0,15.6,7.59
+2026-04-04,Energy,Lighting Power (kWh),443.1,356.45,86.65,0,20.9,7.8
+2026-04-04,Food,Bakery Items,194.2,153.53,40.67,1,20.2,39.75
+2026-04-04,Food,Bakery Items,307.9,223.27,84.63,6,21.7,35.89
+2026-04-04,Retail,Packaged Snacks,159.9,144.77,15.13,19,17.8,22.63
+2026-04-05,Food,Bakery Items,330.8,239.71,91.09,6,27.6,32.5
+2026-04-05,Manufacturing,Packaging Film,329.6,270.47,59.13,14,26.1,87.36
+2026-04-05,Retail,Apparel Stock,307.2,284.32,22.88,28,23.0,514.12
+2026-04-06,Manufacturing,Raw Steel Sheets,419.5,350.02,69.48,15,27.4,302.47
+2026-04-06,Manufacturing,Packaging Film,228.3,176.54,51.76,17,29.5,77.03
+2026-04-06,Retail,Apparel Stock,311.9,254.36,57.54,32,17.6,487.31
+2026-04-07,Food,Dairy Products,288.0,258.73,29.27,1,4.0,63.15
+2026-04-07,Energy,Lighting Power (kWh),207.0,188.6,18.4,0,22.6,9.05
+2026-04-09,Retail,Apparel Stock,150.2,137.69,12.51,27,25.5,409.08
+2026-04-09,Food,Dairy Products,539.1,347.05,192.05,7,7.5,56.63
+2026-04-10,Food,Fresh Vegetables,163.5,137.53,25.97,4,4.2,46.09
+2026-04-10,Manufacturing,Packaging Film,80.5,69.38,11.12,10,17.4,88.18
+2026-04-10,Retail,Apparel Stock,595.3,429.4,165.9,27,18.7,462.63
+2026-04-10,Retail,Apparel Stock,247.7,221.06,26.64,26,12.7,458.98
+2026-04-11,Food,Dairy Products,312.1,227.58,84.52,8,-5.2,65.39
+2026-04-11,Retail,Packaged Snacks,575.5,421.38,154.12,21,22.7,23.22
+2026-04-11,Energy,HVAC Electricity (kWh),252.0,222.97,29.03,0,31.5,8.21
+2026-04-11,Manufacturing,Packaging Film,467.4,313.18,154.22,17,23.1,92.71
+2026-04-12,Manufacturing,Raw Steel Sheets,227.4,208.15,19.25,14,30.6,305.19
+2026-04-12,Food,Bakery Items,535.7,300.55,235.15,6,21.5,34.3
+2026-04-12,Energy,Lighting Power (kWh),232.9,204.63,28.27,0,29.9,8.2
+2026-04-13,Retail,Packaged Snacks,397.5,360.97,36.53,20,23.2,28.31
+2026-04-13,Manufacturing,Raw Steel Sheets,420.9,334.64,86.26,19,29.4,271.48
+2026-04-13,Manufacturing,Packaging Film,304.3,233.06,71.24,13,35.7,87.4
+2026-04-13,Retail,Apparel Stock,540.3,426.32,113.98,25,21.8,426.35
+2026-04-14,Manufacturing,Raw Steel Sheets,341.6,307.33,34.27,13,21.7,329.68
+2026-04-15,Retail,Personal Care,392.1,347.29,44.81,19,30.6,124.28
+2026-04-15,Retail,Apparel Stock,222.9,205.36,17.54,27,22.1,426.1
+2026-04-16,Retail,Personal Care,326.6,313.42,13.18,20,26.4,112.24
+2026-04-17,Manufacturing,Raw Steel Sheets,284.6,267.48,17.12,14,24.8,270.2
+2026-04-18,Food,Fresh Vegetables,508.8,347.31,161.49,4,4.9,50.86
+2026-04-18,Energy,Lighting Power (kWh),536.7,384.28,152.42,0,31.1,8.34
+2026-04-20,Energy,HVAC Electricity (kWh),254.8,224.52,30.28,0,30.0,9.99
+2026-04-20,Food,Dairy Products,224.3,182.16,42.14,6,7.9,66.53
+2026-04-20,Energy,Lighting Power (kWh),100.1,86.54,13.56,0,30.4,8.24
+2026-04-20,Manufacturing,Raw Steel Sheets,520.8,355.0,165.8,19,19.0,281.3
+2026-04-20,Energy,Lighting Power (kWh),359.4,316.28,43.12,0,25.0,7.6
+2026-04-21,Retail,Personal Care,124.7,119.03,5.67,20,22.3,113.26
+2026-04-21,Retail,Apparel Stock,463.0,362.45,100.55,28,16.6,488.84
+2026-04-22,Retail,Apparel Stock,200.9,180.98,19.92,29,23.4,447.35
+2026-04-22,Manufacturing,Raw Steel Sheets,428.3,364.04,64.26,15,29.3,332.45
+2026-04-22,Manufacturing,Packaging Film,402.4,315.45,86.95,11,32.0,79.1
+2026-04-23,Retail,Apparel Stock,506.3,391.03,115.27,28,21.6,458.38
+2026-04-23,Manufacturing,Packaging Film,395.7,289.55,106.15,17,29.5,84.36
+2026-04-24,Energy,HVAC Electricity (kWh),214.1,183.63,30.47,0,22.5,10.32
+2026-04-24,Manufacturing,Packaging Film,331.9,280.95,50.95,13,23.8,86.56
+2026-04-24,Manufacturing,Raw Steel Sheets,272.2,221.6,50.6,20,30.4,275.19
+2026-04-25,Energy,HVAC Electricity (kWh),329.3,283.51,45.79,0,28.1,10.32
+2026-04-26,Retail,Apparel Stock,422.6,361.65,60.95,27,20.2,443.89
+2026-04-26,Retail,Personal Care,449.5,389.85,59.65,23,22.4,126.05
+2026-04-27,Retail,Packaged Snacks,546.6,437.94,108.66,17,23.1,26.39
+2026-04-27,Manufacturing,Packaging Film,303.9,257.85,46.05,13,19.6,83.85
+2026-04-28,Retail,Personal Care,423.2,344.51,78.69,23,17.6,122.18
+2026-04-28,Manufacturing,Raw Steel Sheets,398.4,317.76,80.64,21,23.6,281.81
+2026-04-28,Food,Dairy Products,306.0,257.81,48.19,4,4.0,68.28
+2026-04-28,Food,Fresh Vegetables,402.2,308.38,93.82,5,3.4,51.53
+2026-04-28,Energy,Lighting Power (kWh),322.1,290.26,31.84,0,26.8,7.37
+2026-04-28,Energy,HVAC Electricity (kWh),415.3,312.24,103.06,0,32.8,9.38
+2026-04-29,Retail,Packaged Snacks,591.4,412.26,179.14,23,22.6,25.72
+2026-04-30,Retail,Personal Care,188.7,178.79,9.91,20,21.5,122.94
+2026-05-01,Food,Dairy Products,369.6,312.84,56.76,4,6.5,56.55
+2026-05-01,Energy,Lighting Power (kWh),502.2,389.93,112.27,0,24.3,9.03
+2026-05-01,Food,Bakery Items,505.3,294.23,211.07,4,33.8,37.66
+2026-05-01,Food,Bakery Items,186.0,145.28,40.72,3,18.0,34.15
+2026-05-02,Energy,HVAC Electricity (kWh),130.8,111.85,18.95,0,33.7,8.55
+2026-05-02,Energy,HVAC Electricity (kWh),223.0,190.74,32.26,0,29.5,8.65
+2026-05-03,Food,Bakery Items,476.7,293.45,183.25,5,17.5,36.22
+2026-05-03,Food,Bakery Items,283.6,182.14,101.46,8,15.0,35.45
+2026-05-03,Energy,HVAC Electricity (kWh),581.3,418.66,162.64,0,31.1,9.73
+2026-05-04,Energy,HVAC Electricity (kWh),473.2,354.13,119.07,0,19.2,8.46
+2026-05-04,Manufacturing,Raw Steel Sheets,469.6,339.18,130.42,20,23.4,279.54
+2026-05-04,Retail,Packaged Snacks,209.1,192.27,16.83,20,24.8,27.56
+2026-05-05,Manufacturing,Packaging Film,89.3,71.27,18.03,17,26.8,96.73
+2026-05-05,Retail,Packaged Snacks,98.8,78.49,20.31,25,31.8,25.36
+2026-05-06,Energy,HVAC Electricity (kWh),352.9,295.17,57.73,0,23.2,10.26
+2026-05-07,Retail,Personal Care,106.4,90.08,16.32,24,34.5,122.07
+2026-05-07,Manufacturing,Packaging Film,435.8,341.18,94.62,13,25.6,83.54
+2026-05-07,Retail,Packaged Snacks,129.5,115.74,13.76,17,35.0,24.62
+2026-05-07,Manufacturing,Packaging Film,295.1,240.36,54.74,14,28.0,85.85
+2026-05-07,Manufacturing,Packaging Film,335.6,274.63,60.97,14,28.5,97.03
+2026-05-07,Retail,Packaged Snacks,246.8,226.9,19.9,18,19.9,25.22
+2026-05-08,Energy,HVAC Electricity (kWh),129.5,114.54,14.96,0,28.0,9.07
+2026-05-09,Manufacturing,Packaging Film,475.2,340.54,134.66,15,25.5,94.84
+2026-05-10,Retail,Apparel Stock,514.3,388.52,125.78,27,17.3,405.48
+2026-05-10,Manufacturing,Raw Steel Sheets,304.5,263.66,40.84,18,29.0,301.08
+2026-05-10,Energy,HVAC Electricity (kWh),141.6,124.48,17.12,0,25.1,8.72
+2026-05-10,Energy,Lighting Power (kWh),385.3,327.12,58.18,0,20.4,7.88
+2026-05-11,Energy,HVAC Electricity (kWh),326.5,283.14,43.36,0,30.6,8.11
+2026-05-11,Food,Fresh Vegetables,408.8,312.74,96.06,6,8.8,44.09
+2026-05-12,Manufacturing,Raw Steel Sheets,314.5,288.51,25.99,13,23.2,309.28
+2026-05-12,Food,Dairy Products,378.5,317.18,61.32,1,1.2,59.54
+2026-05-13,Food,Dairy Products,399.5,332.94,66.56,1,-2.0,63.77
+2026-05-13,Energy,HVAC Electricity (kWh),343.8,294.25,49.55,0,26.0,8.12
+2026-05-13,Energy,HVAC Electricity (kWh),83.7,69.33,14.37,0,17.8,8.69
+2026-05-14,Food,Dairy Products,467.5,348.08,119.42,3,8.9,65.49
+2026-05-14,Retail,Personal Care,451.2,352.56,98.64,23,33.5,118.51
+2026-05-15,Retail,Personal Care,509.9,407.63,102.27,22,21.8,135.96
+2026-05-15,Food,Fresh Vegetables,323.1,276.89,46.21,3,8.2,43.21
+2026-05-16,Manufacturing,Raw Steel Sheets,489.1,342.32,146.78,21,25.9,297.98
+2026-05-17,Energy,Lighting Power (kWh),388.6,336.44,52.16,0,23.7,8.23
+2026-05-17,Retail,Packaged Snacks,450.2,364.93,85.27,19,29.5,22.85
+2026-05-18,Manufacturing,Raw Steel Sheets,584.0,427.3,156.7,15,29.3,303.7
+2026-05-18,Manufacturing,Packaging Film,170.0,150.72,19.28,12,21.6,97.33
+2026-05-18,Energy,HVAC Electricity (kWh),405.9,308.31,97.59,0,17.8,10.11
+2026-05-19,Food,Fresh Vegetables,430.9,305.82,125.08,5,10.2,44.42
+2026-05-19,Retail,Packaged Snacks,356.0,295.82,60.18,23,21.6,24.84
+2026-05-19,Energy,Lighting Power (kWh),158.0,131.69,26.31,0,15.0,8.4
+2026-05-20,Manufacturing,Raw Steel Sheets,417.0,344.98,72.02,16,22.5,278.41
+2026-05-21,Retail,Personal Care,482.0,354.36,127.64,25,25.4,119.53
+2026-05-21,Energy,HVAC Electricity (kWh),481.4,368.74,112.66,0,26.2,8.94
+2026-05-21,Retail,Packaged Snacks,248.5,216.81,31.69,25,26.1,24.11
+2026-05-22,Energy,Lighting Power (kWh),486.0,385.23,100.77,0,22.9,8.34
+2026-05-22,Food,Bakery Items,589.4,371.93,217.47,4,24.9,34.33
+2026-05-22,Food,Dairy Products,370.8,298.59,72.21,5,7.6,54.46
+2026-05-22,Retail,Packaged Snacks,551.9,391.32,160.58,23,27.1,27.05
+2026-05-22,Energy,Lighting Power (kWh),117.2,102.74,14.46,0,28.9,9.07
+2026-05-22,Energy,HVAC Electricity (kWh),247.0,211.05,35.95,0,30.8,8.33
+2026-05-22,Retail,Personal Care,511.2,438.53,72.67,19,20.6,115.35
+2026-05-22,Manufacturing,Raw Steel Sheets,367.7,276.42,91.28,20,19.0,308.94
+2026-05-22,Food,Bakery Items,493.4,359.1,134.3,1,21.2,37.47
+2026-05-23,Manufacturing,Packaging Film,495.7,319.77,175.93,16,17.9,81.79
+2026-05-23,Retail,Packaged Snacks,223.3,211.45,11.85,17,21.5,26.49
+2026-05-23,Energy,HVAC Electricity (kWh),191.9,161.1,30.8,0,36.8,8.54
+2026-05-24,Food,Dairy Products,436.8,316.55,120.25,5,9.9,66.38
+2026-05-24,Manufacturing,Packaging Film,530.7,364.9,165.8,16,27.2,92.06
+2026-05-24,Manufacturing,Packaging Film,115.8,100.06,15.74,13,25.3,95.78
+2026-05-25,Energy,HVAC Electricity (kWh),126.7,110.3,16.4,0,23.1,9.85
+2026-05-25,Retail,Packaged Snacks,224.6,216.88,7.72,17,26.6,28.68
+2026-05-26,Food,Dairy Products,165.4,145.83,19.57,1,3.8,68.31
+2026-05-26,Retail,Personal Care,445.9,350.56,95.34,25,19.3,111.56
+2026-05-29,Energy,HVAC Electricity (kWh),321.5,277.86,43.64,0,33.7,9.95
+2026-05-29,Food,Dairy Products,390.8,321.04,69.76,3,6.9,57.67
+2026-05-29,Manufacturing,Raw Steel Sheets,548.9,376.86,172.04,20,30.3,343.68
+2026-05-29,Energy,Lighting Power (kWh),225.9,200.14,25.76,0,27.0,7.55
+2026-05-30,Energy,HVAC Electricity (kWh),368.7,311.99,56.71,0,28.8,8.34
+2026-05-30,Energy,HVAC Electricity (kWh),224.1,199.99,24.11,0,26.2,10.22
+2026-05-30,Retail,Packaged Snacks,160.2,131.67,28.53,23,33.6,28.55
+2026-05-31,Energy,Lighting Power (kWh),229.2,207.87,21.33,0,25.0,7.73
+2026-05-31,Energy,HVAC Electricity (kWh),464.7,366.72,97.98,0,23.1,9.74
+2026-05-31,Retail,Personal Care,148.7,125.33,23.37,27,27.4,129.77
+2026-06-01,Food,Bakery Items,319.7,241.61,78.09,6,21.2,35.68
+2026-06-01,Energy,HVAC Electricity (kWh),282.7,250.42,32.28,0,25.8,10.3
+2026-06-02,Manufacturing,Packaging Film,238.4,210.03,28.37,11,20.2,89.48
+2026-06-02,Energy,HVAC Electricity (kWh),292.2,253.54,38.66,0,30.9,8.38
+2026-06-03,Manufacturing,Raw Steel Sheets,329.5,300.92,28.58,14,29.0,279.82
+2026-06-03,Energy,HVAC Electricity (kWh),489.1,364.05,125.05,0,31.4,10.01
+2026-06-04,Manufacturing,Packaging Film,279.0,238.1,40.9,14,24.6,82.9
+2026-06-04,Retail,Apparel Stock,396.2,357.87,38.33,24,22.1,487.39
+2026-06-04,Retail,Personal Care,411.7,360.56,51.14,19,29.8,114.5
+2026-06-04,Manufacturing,Raw Steel Sheets,149.4,135.14,14.26,16,27.8,280.75
+2026-06-04,Retail,Apparel Stock,159.9,151.58,8.32,24,20.8,426.95
+2026-06-05,Manufacturing,Packaging Film,499.2,348.09,151.11,10,13.1,89.56
+2026-06-05,Energy,Lighting Power (kWh),134.4,122.76,11.64,0,23.3,8.93
+2026-06-05,Food,Bakery Items,289.5,230.02,59.48,1,12.8,36.16
+2026-06-05,Manufacturing,Raw Steel Sheets,219.3,183.23,36.07,19,19.9,334.89
+2026-06-06,Food,Fresh Vegetables,152.9,108.67,44.23,10,1.3,41.72
+2026-06-06,Food,Dairy Products,471.8,349.05,122.75,5,2.6,63.21
+2026-06-06,Food,Dairy Products,574.5,381.29,193.21,5,3.2,59.78
+2026-06-06,Energy,Lighting Power (kWh),195.4,170.37,25.03,0,28.7,8.13
+2026-06-07,Energy,HVAC Electricity (kWh),172.2,148.11,24.09,0,31.3,10.0
+2026-06-07,Food,Bakery Items,286.1,214.11,71.99,1,12.0,31.67
+2026-06-07,Energy,HVAC Electricity (kWh),100.1,87.4,12.7,0,32.3,9.21
+2026-06-07,Manufacturing,Raw Steel Sheets,345.1,293.5,51.6,17,23.4,324.98
+2026-06-08,Energy,HVAC Electricity (kWh),203.9,175.85,28.05,0,28.2,9.24
+2026-06-08,Manufacturing,Raw Steel Sheets,441.3,313.37,127.93,21,20.5,276.78
+2026-06-08,Retail,Packaged Snacks,592.2,392.43,199.77,25,23.0,27.49
+2026-06-08,Manufacturing,Packaging Film,130.4,107.9,22.5,15,22.4,91.92
+2026-06-09,Food,Bakery Items,323.8,252.53,71.27,6,24.0,39.56
+2026-06-09,Manufacturing,Packaging Film,132.1,115.79,16.31,12,25.8,96.53
+2026-06-09,Manufacturing,Raw Steel Sheets,484.2,354.96,129.24,20,25.3,306.8
+2026-06-10,Manufacturing,Packaging Film,549.6,418.42,131.18,11,22.9,96.39
+2026-06-11,Food,Bakery Items,321.6,246.9,74.7,2,13.0,33.32
+2026-06-11,Energy,Lighting Power (kWh),115.0,102.44,12.56,0,28.6,7.45
+2026-06-11,Manufacturing,Packaging Film,96.7,88.64,8.06,10,23.3,96.5
+2026-06-12,Food,Fresh Vegetables,394.1,306.9,87.2,4,3.0,48.5
+2026-06-12,Retail,Packaged Snacks,380.6,326.88,53.72,21,22.5,28.38
+2026-06-12,Manufacturing,Raw Steel Sheets,152.7,140.76,11.94,14,29.6,309.14
+2026-06-13,Energy,Lighting Power (kWh),329.6,284.66,44.94,0,34.3,7.43
+2026-06-13,Energy,HVAC Electricity (kWh),598.5,411.43,187.07,0,28.2,8.74
+2026-06-15,Retail,Apparel Stock,520.4,373.06,147.34,32,28.2,461.98
+2026-06-16,Retail,Packaged Snacks,315.7,265.94,49.76,25,29.5,25.13
+2026-06-16,Energy,Lighting Power (kWh),166.4,144.45,21.95,0,29.5,7.98
+2026-06-16,Food,Fresh Vegetables,273.8,233.63,40.17,2,8.4,41.73
+2026-06-16,Manufacturing,Raw Steel Sheets,163.7,148.07,15.63,14,22.0,314.23
+2026-06-16,Food,Bakery Items,440.6,336.38,104.22,1,18.5,37.47
+2026-06-17,Manufacturing,Packaging Film,549.1,372.43,176.67,12,30.0,81.35
+2026-06-17,Manufacturing,Raw Steel Sheets,505.5,379.52,125.98,15,25.6,339.72
+2026-06-17,Retail,Packaged Snacks,258.0,226.8,31.2,17,34.1,27.19
+2026-06-17,Manufacturing,Packaging Film,323.6,263.74,59.86,13,31.4,80.12
+2026-06-18,Food,Fresh Vegetables,303.6,227.66,75.94,10,6.1,49.23
+2026-06-19,Manufacturing,Packaging Film,329.9,280.58,49.32,14,21.5,83.26
+2026-06-19,Retail,Packaged Snacks,224.6,208.87,15.73,18,24.9,28.64
+2026-06-19,Energy,Lighting Power (kWh),96.1,87.26,8.84,0,24.4,9.09
+2026-06-20,Manufacturing,Raw Steel Sheets,337.6,278.5,59.1,20,24.6,315.92
+2026-06-20,Retail,Apparel Stock,419.4,331.75,87.65,30,26.9,440.52
+2026-06-20,Food,Dairy Products,249.6,199.33,50.27,6,2.6,60.18
+2026-06-20,Manufacturing,Packaging Film,186.3,154.82,31.48,9,32.3,76.99
+2026-06-21,Food,Bakery Items,421.8,284.04,137.76,5,26.4,37.11
+2026-06-21,Energy,Lighting Power (kWh),109.5,98.13,11.37,0,23.7,7.95
+2026-06-21,Energy,Lighting Power (kWh),393.3,339.09,54.21,0,24.9,8.78
+2026-06-22,Food,Fresh Vegetables,563.9,388.66,175.24,3,6.1,49.72
+2026-06-22,Manufacturing,Packaging Film,177.0,152.29,24.71,10,28.0,89.06
+2026-06-22,Food,Fresh Vegetables,149.9,114.25,35.65,6,13.5,41.26
+2026-06-23,Retail,Personal Care,523.1,368.96,154.14,27,26.8,132.05
+2026-06-23,Retail,Personal Care,521.7,394.8,126.9,26,23.8,112.27
+2026-06-23,Energy,Lighting Power (kWh),541.6,415.75,125.85,0,26.4,8.83
+2026-06-23,Food,Bakery Items,252.7,180.35,72.35,8,24.7,33.35
+2026-06-24,Retail,Apparel Stock,533.1,377.73,155.37,31,19.4,453.5
+2026-06-24,Manufacturing,Raw Steel Sheets,450.6,367.72,82.88,17,23.7,295.95
+2026-06-24,Manufacturing,Packaging Film,503.8,384.7,119.1,10,21.5,81.62
+2026-06-24,Manufacturing,Packaging Film,294.4,255.88,38.52,10,32.0,76.92
+2026-06-24,Energy,Lighting Power (kWh),257.5,228.67,28.83,0,21.9,8.91
+2026-06-25,Food,Dairy Products,454.9,326.26,128.64,6,0.9,62.97
+2026-06-25,Energy,HVAC Electricity (kWh),258.2,223.86,34.34,0,27.6,9.22
+2026-06-26,Energy,Lighting Power (kWh),416.9,350.4,66.5,0,25.8,7.83
+2026-06-26,Food,Fresh Vegetables,151.7,118.41,33.29,10,4.1,41.59
+2026-06-27,Manufacturing,Raw Steel Sheets,419.9,368.86,51.04,13,27.1,277.05
+2026-06-27,Retail,Apparel Stock,225.9,214.03,11.87,24,21.2,435.85
+2026-06-28,Food,Dairy Products,89.3,67.21,22.09,8,9.4,66.44
+2026-06-28,Manufacturing,Raw Steel Sheets,597.9,450.28,147.62,13,29.9,317.96
+2026-06-28,Energy,HVAC Electricity (kWh),343.1,298.34,44.76,0,26.3,8.34
+2026-06-30,Retail,Personal Care,95.5,88.85,6.65,19,16.0,108.57
+2026-06-30,Food,Dairy Products,417.3,319.04,98.26,5,4.5,56.03
+2026-06-30,Food,Bakery Items,256.9,205.76,51.14,2,19.5,36.14
+2026-06-30,Retail,Apparel Stock,253.9,236.31,17.59,25,28.2,450.27
+2026-07-01,Manufacturing,Packaging Film,397.4,332.91,64.49,10,21.1,93.96
+2026-07-01,Energy,Lighting Power (kWh),433.1,360.92,72.18,0,20.9,8.38
+2026-07-01,Energy,HVAC Electricity (kWh),531.1,383.34,147.76,0,21.4,8.66
+2026-07-02,Retail,Packaged Snacks,389.8,303.29,86.51,22,16.0,24.55
+2026-07-03,Manufacturing,Packaging Film,492.0,370.54,121.46,15,24.9,93.62
+2026-07-04,Energy,Lighting Power (kWh),151.5,128.92,22.58,0,19.7,8.8
+2026-07-05,Food,Dairy Products,367.8,281.97,85.83,5,5.7,64.89
+2026-07-05,Food,Dairy Products,235.7,169.67,66.03,8,7.8,56.33
+2026-07-05,Retail,Personal Care,286.0,257.73,28.27,24,21.3,111.0
+2026-07-05,Manufacturing,Raw Steel Sheets,168.4,132.72,35.68,21,19.9,341.95
+2026-07-06,Manufacturing,Raw Steel Sheets,422.7,348.07,74.63,16,27.2,281.56
+2026-07-07,Food,Dairy Products,204.9,168.7,36.2,6,5.9,57.87
+2026-07-07,Energy,Lighting Power (kWh),275.9,233.27,42.63,0,18.0,7.28
+2026-07-07,Food,Dairy Products,558.9,364.64,194.26,8,3.7,61.8
+2026-07-07,Retail,Apparel Stock,455.7,358.91,96.79,27,17.6,448.93
+2026-07-08,Manufacturing,Packaging Film,336.9,290.54,46.36,9,27.8,79.57
+2026-07-08,Food,Bakery Items,85.7,67.07,18.63,4,25.1,36.31
+2026-07-09,Energy,Lighting Power (kWh),597.4,421.76,175.64,0,21.5,7.97
+2026-07-09,Food,Fresh Vegetables,562.3,402.71,159.59,2,8.5,43.96
+2026-07-09,Manufacturing,Packaging Film,252.8,222.23,30.57,10,28.0,86.15
+2026-07-10,Energy,HVAC Electricity (kWh),596.6,381.46,215.14,0,38.4,8.19
+2026-07-10,Food,Fresh Vegetables,222.5,189.57,32.93,3,6.4,51.12
+2026-07-10,Retail,Apparel Stock,469.7,368.37,101.33,28,16.9,456.86
+2026-07-10,Energy,Lighting Power (kWh),361.2,324.4,36.8,0,23.5,8.99
+2026-07-11,Energy,Lighting Power (kWh),405.9,337.93,67.97,0,21.9,8.22
+2026-07-11,Food,Bakery Items,114.4,84.76,29.64,3,15.8,39.33
+2026-07-11,Food,Bakery Items,486.4,311.68,174.72,5,21.8,31.61
+2026-07-11,Retail,Apparel Stock,319.0,295.45,23.55,28,17.5,484.52
+2026-07-12,Food,Fresh Vegetables,357.3,264.86,92.44,6,11.0,41.68
+2026-07-12,Food,Dairy Products,463.5,361.11,102.39,2,4.4,61.22
+2026-07-12,Retail,Packaged Snacks,506.1,374.21,131.89,23,22.3,26.77
+2026-07-13,Retail,Apparel Stock,193.8,181.95,11.85,27,20.9,501.81
+2026-07-13,Energy,Lighting Power (kWh),265.7,232.31,33.39,0,31.1,7.68
+2026-07-13,Energy,HVAC Electricity (kWh),178.3,151.78,26.52,0,29.6,9.25
+2026-07-13,Retail,Personal Care,277.1,251.07,26.03,22,29.5,129.93
+2026-07-14,Retail,Packaged Snacks,315.4,258.99,56.41,25,17.6,23.89
+2026-07-14,Food,Dairy Products,420.1,310.01,110.09,4,-1.5,58.32
+2026-07-14,Food,Fresh Vegetables,305.2,231.93,73.27,9,1.5,43.26
+2026-07-15,Manufacturing,Packaging Film,504.6,317.22,187.38,15,37.1,77.91
+2026-07-15,Retail,Apparel Stock,313.9,288.55,25.35,25,27.4,500.78
+2026-07-15,Energy,HVAC Electricity (kWh),508.0,372.84,135.16,0,26.8,9.94
+2026-07-15,Energy,Lighting Power (kWh),167.8,153.21,14.59,0,23.8,7.58
+2026-07-15,Manufacturing,Raw Steel Sheets,117.4,107.32,10.08,16,28.8,305.01
+2026-07-16,Energy,Lighting Power (kWh),132.4,118.33,14.07,0,29.4,7.71
+2026-07-16,Manufacturing,Packaging Film,216.9,166.32,50.58,15,16.2,76.94
+2026-07-17,Retail,Personal Care,315.9,309.04,6.86,20,28.8,135.57
+2026-07-17,Manufacturing,Raw Steel Sheets,434.9,331.41,103.49,17,20.9,283.38
+2026-07-17,Energy,Lighting Power (kWh),448.2,342.56,105.64,0,32.8,7.83
+2026-07-19,Food,Bakery Items,205.2,163.69,41.51,1,21.2,38.3
+2026-07-19,Food,Dairy Products,185.4,146.52,38.88,6,2.0,68.17
+2026-07-20,Energy,Lighting Power (kWh),85.8,72.35,13.45,0,14.9,7.64
+2026-07-20,Food,Fresh Vegetables,232.4,181.75,50.65,9,4.0,44.95
+2026-07-20,Retail,Packaged Snacks,122.9,108.68,14.22,22,24.8,26.44
+2026-07-20,Energy,HVAC Electricity (kWh),272.7,227.49,45.21,0,23.7,8.35
+2026-07-20,Food,Dairy Products,583.3,384.83,198.47,6,7.3,62.52
+2026-07-21,Energy,Lighting Power (kWh),329.9,294.6,35.3,0,24.7,7.68
+2026-07-21,Energy,Lighting Power (kWh),391.4,338.71,52.69,0,27.6,8.38
+2026-07-21,Food,Dairy Products,269.4,234.18,35.22,3,3.3,56.36
+2026-07-21,Food,Bakery Items,122.4,100.81,21.59,1,23.9,37.41
+2026-07-22,Manufacturing,Packaging Film,448.1,354.03,94.07,13,27.7,94.4
+2026-07-22,Food,Dairy Products,269.9,215.69,54.21,6,-0.9,62.91
+2026-07-22,Energy,HVAC Electricity (kWh),453.2,353.41,99.79,0,31.1,10.35
+2026-07-22,Food,Fresh Vegetables,498.1,359.29,138.81,2,2.8,46.86
+2026-07-23,Food,Fresh Vegetables,536.8,339.28,197.52,8,9.7,46.83
+2026-07-23,Food,Fresh Vegetables,390.1,291.13,98.97,7,10.8,44.22
+2026-07-24,Energy,Lighting Power (kWh),209.3,188.98,20.32,0,24.6,7.4
+2026-07-24,Retail,Personal Care,452.4,329.24,123.16,24,13.9,116.35
+2026-07-24,Energy,Lighting Power (kWh),324.2,286.92,37.28,0,30.1,7.46
+2026-07-25,Food,Fresh Vegetables,361.7,287.13,74.57,4,4.0,51.12
+2026-07-25,Retail,Packaged Snacks,151.9,138.87,13.03,19,28.9,28.59
+2026-07-26,Manufacturing,Raw Steel Sheets,284.9,244.14,40.76,18,22.0,330.44
+2026-07-26,Energy,HVAC Electricity (kWh),153.7,134.14,19.56,0,26.9,9.65
+2026-07-27,Manufacturing,Packaging Film,330.3,271.77,58.53,16,22.0,85.09
+2026-07-29,Manufacturing,Packaging Film,140.2,121.27,18.93,10,16.8,80.59
+2026-07-29,Food,Fresh Vegetables,458.5,274.4,184.1,10,11.2,41.25
+2026-07-29,Energy,HVAC Electricity (kWh),290.1,239.2,50.9,0,36.8,8.37
+2026-07-29,Food,Dairy Products,514.8,365.09,149.71,1,12.5,56.92
+2026-07-30,Energy,Lighting Power (kWh),475.9,387.1,88.8,0,26.6,8.64
+2026-07-31,Energy,Lighting Power (kWh),344.0,301.14,42.86,0,22.1,8.94
+2026-07-31,Manufacturing,Packaging Film,299.9,261.09,38.81,13,26.7,92.58
+2026-08-01,Manufacturing,Raw Steel Sheets,464.7,358.99,105.71,15,33.8,313.47
+2026-08-01,Retail,Packaged Snacks,156.2,120.12,36.08,24,32.7,26.31
+2026-08-01,Food,Fresh Vegetables,392.4,227.6,164.8,8,-7.3,51.28
+2026-08-01,Energy,Lighting Power (kWh),446.6,362.08,84.52,0,23.4,8.16
+2026-08-02,Manufacturing,Raw Steel Sheets,514.9,337.69,177.21,21,21.6,332.93
+2026-08-02,Food,Fresh Vegetables,483.9,292.94,190.96,7,-1.0,48.51
+2026-08-02,Energy,HVAC Electricity (kWh),492.4,343.46,148.94,0,20.4,10.34
+2026-08-03,Food,Fresh Vegetables,504.2,346.1,158.1,7,9.2,49.0
+2026-08-04,Retail,Packaged Snacks,119.7,106.95,12.75,22,20.6,23.37
+2026-08-05,Manufacturing,Packaging Film,350.2,311.4,38.8,13,23.6,85.78
+2026-08-05,Retail,Personal Care,180.4,164.21,16.19,20,33.5,136.32
+2026-08-06,Energy,Lighting Power (kWh),141.1,123.07,18.03,0,25.8,7.55
+2026-08-06,Food,Dairy Products,499.6,305.33,194.27,9,14.2,56.01
+2026-08-07,Food,Fresh Vegetables,94.0,79.09,14.91,3,2.3,48.37
+2026-08-07,Food,Dairy Products,529.3,400.68,128.62,1,2.7,59.52
+2026-08-07,Manufacturing,Raw Steel Sheets,482.6,384.0,98.6,14,30.8,337.38
+2026-08-07,Energy,Lighting Power (kWh),99.5,89.74,9.76,0,21.7,7.94
+2026-08-09,Manufacturing,Packaging Film,216.5,184.14,32.36,9,17.8,79.11
+2026-08-09,Energy,HVAC Electricity (kWh),365.1,299.71,65.39,0,29.7,9.89
+2026-08-09,Manufacturing,Raw Steel Sheets,263.2,231.88,31.32,17,26.5,302.94
+2026-08-10,Retail,Personal Care,393.3,337.25,56.05,23,20.4,116.28
+2026-08-11,Energy,HVAC Electricity (kWh),361.9,298.48,63.42,0,18.5,10.24
+2026-08-11,Food,Dairy Products,297.2,241.3,55.9,5,3.9,56.28
+2026-08-12,Food,Bakery Items,525.1,342.28,182.82,1,12.9,32.63
+2026-08-12,Manufacturing,Raw Steel Sheets,228.4,194.01,34.39,18,32.1,287.91
+2026-08-12,Retail,Personal Care,180.4,156.8,23.6,25,22.4,129.3
+2026-08-12,Manufacturing,Raw Steel Sheets,405.2,346.16,59.04,13,31.3,299.98
+2026-08-13,Retail,Packaged Snacks,573.6,391.92,181.68,23,17.8,26.76
+2026-08-13,Energy,Lighting Power (kWh),108.3,95.34,12.96,0,20.3,7.28
+2026-08-13,Manufacturing,Raw Steel Sheets,582.4,444.15,138.25,14,22.2,330.33
+2026-08-13,Food,Fresh Vegetables,572.7,360.45,212.25,4,14.1,48.81
+2026-08-13,Food,Dairy Products,329.3,273.43,55.87,4,-2.3,63.63
+2026-08-14,Retail,Apparel Stock,292.7,255.66,37.04,27,26.8,454.61
+2026-08-14,Food,Dairy Products,234.7,182.89,51.81,6,9.4,67.98
+2026-08-14,Manufacturing,Packaging Film,552.7,400.65,152.05,11,21.6,92.27
+2026-08-15,Manufacturing,Raw Steel Sheets,230.5,205.32,25.18,17,26.9,338.07
+2026-08-15,Food,Bakery Items,228.3,176.51,51.79,4,19.1,36.05
+2026-08-16,Retail,Apparel Stock,368.6,320.03,48.57,29,24.1,509.83
+2026-08-16,Retail,Apparel Stock,442.6,374.81,67.79,26,20.2,471.1
+2026-08-16,Manufacturing,Packaging Film,232.3,206.44,25.86,11,25.0,91.34
+2026-08-16,Food,Bakery Items,355.8,280.04,75.76,1,20.1,38.61
+2026-08-16,Manufacturing,Packaging Film,414.4,304.06,110.34,17,22.1,84.4
+2026-08-17,Retail,Personal Care,482.3,399.24,83.06,19,18.2,132.03
+2026-08-17,Retail,Personal Care,156.7,145.0,11.7,23,24.8,117.25
+2026-08-17,Manufacturing,Raw Steel Sheets,229.5,211.56,17.94,15,25.0,307.22
+2026-08-19,Manufacturing,Raw Steel Sheets,285.5,241.75,43.75,16,15.5,284.16
+2026-08-20,Manufacturing,Raw Steel Sheets,358.4,288.1,70.3,21,28.0,330.33
+2026-08-20,Food,Dairy Products,364.0,273.77,90.23,8,4.9,58.7
+2026-08-20,Food,Bakery Items,320.2,242.77,77.43,6,22.1,32.83
+2026-08-20,Food,Fresh Vegetables,132.2,101.3,30.9,10,6.3,50.02
+2026-08-20,Manufacturing,Raw Steel Sheets,97.1,76.48,20.62,21,17.4,332.8
+2026-08-21,Manufacturing,Raw Steel Sheets,151.1,134.4,16.7,14,18.2,299.43
+2026-08-22,Manufacturing,Raw Steel Sheets,103.1,93.77,9.33,13,30.8,335.21
+2026-08-22,Retail,Apparel Stock,449.2,343.78,105.42,32,23.6,488.7
+2026-08-22,Food,Fresh Vegetables,549.4,360.49,188.91,2,9.8,42.78
+2026-08-23,Energy,HVAC Electricity (kWh),314.6,272.32,42.28,0,25.0,8.12
+2026-08-23,Manufacturing,Packaging Film,141.6,108.61,32.99,17,34.5,90.04
+2026-08-24,Energy,Lighting Power (kWh),331.1,291.65,39.45,0,28.3,7.81
+2026-08-24,Food,Dairy Products,412.6,333.52,79.08,3,2.3,61.17
+2026-08-24,Manufacturing,Packaging Film,231.8,197.54,34.26,13,18.8,78.66
+2026-08-24,Energy,Lighting Power (kWh),487.1,363.0,124.1,0,30.3,9.03
+2026-08-25,Retail,Apparel Stock,149.7,139.4,10.3,28,21.9,438.7
+2026-08-26,Manufacturing,Packaging Film,492.4,342.8,149.6,15,17.0,82.9
+2026-08-26,Manufacturing,Packaging Film,463.7,389.89,73.81,9,22.1,85.55
+2026-08-26,Retail,Personal Care,580.2,406.94,173.26,25,18.0,133.08
+2026-08-27,Food,Bakery Items,308.4,247.88,60.52,4,24.6,35.08
+2026-08-27,Energy,HVAC Electricity (kWh),593.6,403.51,190.09,0,27.6,9.12
+2026-08-27,Retail,Apparel Stock,318.4,256.88,61.52,32,31.0,468.23
+2026-08-27,Energy,Lighting Power (kWh),560.4,403.64,156.76,0,20.5,8.48
+2026-08-28,Retail,Apparel Stock,349.8,326.05,23.75,25,25.7,494.82
+2026-08-28,Retail,Apparel Stock,359.5,322.03,37.47,24,15.6,435.73
+2026-08-28,Retail,Packaged Snacks,503.2,371.21,131.99,20,16.8,25.33
+2026-08-29,Manufacturing,Packaging Film,481.5,325.09,156.41,17,28.9,94.31
+2026-08-30,Food,Fresh Vegetables,484.6,287.31,197.29,10,1.3,48.01
+2026-08-30,Retail,Apparel Stock,184.0,174.9,9.1,25,23.3,493.53
+2026-08-31,Retail,Apparel Stock,171.9,156.69,15.21,28,23.3,485.94
+2026-08-31,Manufacturing,Raw Steel Sheets,252.4,217.72,34.68,17,23.2,271.62
+2026-09-02,Food,Bakery Items,190.0,148.48,41.52,7,23.8,35.04
+2026-09-04,Energy,HVAC Electricity (kWh),524.3,377.58,146.72,0,29.1,9.69
+2026-09-06,Food,Bakery Items,459.3,263.34,195.96,8,24.8,38.91
+2026-09-06,Manufacturing,Raw Steel Sheets,342.4,284.85,57.55,19,22.8,273.26
+2026-09-06,Food,Fresh Vegetables,544.4,308.9,235.5,10,4.1,42.69
+2026-09-06,Manufacturing,Raw Steel Sheets,414.0,343.61,70.39,17,30.5,301.48
+2026-09-07,Manufacturing,Raw Steel Sheets,419.4,327.86,91.54,19,23.0,344.96
+2026-09-07,Food,Dairy Products,493.8,378.13,115.67,2,6.5,62.15
+2026-09-07,Energy,Lighting Power (kWh),411.9,347.1,64.8,0,24.2,8.9
+2026-09-08,Retail,Personal Care,286.6,268.26,18.34,24,22.3,109.89
+2026-09-08,Retail,Personal Care,164.9,154.64,10.26,20,30.0,119.04
+2026-09-08,Manufacturing,Raw Steel Sheets,475.2,358.69,116.51,13,33.1,340.62
+2026-09-08,Food,Bakery Items,348.3,264.5,83.8,7,22.1,35.93
+2026-09-08,Manufacturing,Packaging Film,497.4,340.02,157.38,14,16.5,96.88
+2026-09-09,Retail,Packaged Snacks,350.6,316.73,33.87,17,17.3,26.81
+2026-09-09,Manufacturing,Packaging Film,261.8,210.25,51.55,17,23.5,97.16
+2026-09-10,Food,Bakery Items,527.4,378.62,148.78,1,23.2,35.18
+2026-09-10,Manufacturing,Packaging Film,516.9,374.62,142.28,13,26.7,76.89
+2026-09-12,Energy,HVAC Electricity (kWh),481.9,366.51,115.39,0,24.0,8.67
+2026-09-12,Food,Bakery Items,229.8,165.06,64.74,5,26.5,33.27
+2026-09-13,Retail,Personal Care,98.1,87.86,10.24,22,32.0,113.04
+2026-09-14,Energy,Lighting Power (kWh),132.6,118.99,13.61,0,27.8,8.16
+2026-09-14,Manufacturing,Packaging Film,96.2,86.77,9.43,11,24.5,80.75
+2026-09-14,Energy,HVAC Electricity (kWh),383.7,320.33,63.37,0,26.9,8.29
+2026-09-14,Energy,Lighting Power (kWh),424.2,348.33,75.87,0,23.1,8.77
+2026-09-14,Food,Fresh Vegetables,97.4,79.53,17.87,6,6.3,45.84
+2026-09-14,Food,Bakery Items,579.5,326.13,253.37,6,18.2,35.22
+2026-09-15,Retail,Personal Care,488.8,376.02,112.78,25,23.9,121.51
+2026-09-15,Energy,Lighting Power (kWh),313.1,283.01,30.09,0,25.9,7.99
+2026-09-15,Manufacturing,Raw Steel Sheets,199.7,169.77,29.93,15,32.3,322.96
+2026-09-16,Manufacturing,Raw Steel Sheets,463.7,373.53,90.17,16,26.3,326.42
+2026-09-16,Manufacturing,Packaging Film,529.4,340.6,188.8,14,30.2,78.42
+2026-09-16,Retail,Personal Care,152.1,143.56,8.54,21,26.8,128.24
+2026-09-17,Energy,Lighting Power (kWh),403.4,339.0,64.4,0,23.0,7.21
+2026-09-17,Retail,Apparel Stock,393.8,338.3,55.5,30,21.8,430.15
+2026-09-17,Manufacturing,Raw Steel Sheets,214.0,175.21,38.79,19,19.8,325.96
+2026-09-17,Manufacturing,Packaging Film,158.2,134.09,24.11,14,23.2,96.02
+2026-09-18,Retail,Apparel Stock,234.4,198.63,35.77,31,18.5,433.64
+2026-09-19,Energy,HVAC Electricity (kWh),236.1,202.01,34.09,0,36.1,8.91
+2026-09-19,Food,Bakery Items,584.5,358.53,225.97,1,18.5,36.32
+2026-09-19,Manufacturing,Raw Steel Sheets,510.3,359.67,150.63,19,32.1,314.35
+2026-09-20,Energy,HVAC Electricity (kWh),141.9,123.83,18.07,0,29.0,8.82
+2026-09-20,Energy,Lighting Power (kWh),114.5,101.91,12.59,0,20.4,7.32
+2026-09-20,Food,Fresh Vegetables,377.0,299.22,77.78,4,7.7,41.05
+2026-09-20,Food,Bakery Items,314.4,248.7,65.7,4,22.0,35.57
+2026-09-21,Food,Bakery Items,299.7,231.66,68.04,5,24.0,34.5
+2026-09-21,Food,Fresh Vegetables,507.3,346.72,160.58,4,-0.6,46.79
+2026-09-22,Energy,Lighting Power (kWh),389.2,341.82,47.38,0,27.3,8.53
+2026-09-24,Manufacturing,Raw Steel Sheets,537.3,368.23,169.07,17,17.5,338.13
+2026-09-24,Retail,Apparel Stock,292.8,260.05,32.75,29,27.4,510.23
+2026-09-24,Food,Bakery Items,573.0,329.1,243.9,6,16.7,34.35
+2026-09-25,Food,Bakery Items,208.6,145.06,63.54,8,13.5,39.03
+2026-09-25,Manufacturing,Raw Steel Sheets,570.1,419.86,150.24,16,28.2,300.84
+2026-09-26,Manufacturing,Packaging Film,123.9,102.35,21.55,14,26.6,78.09
+2026-09-26,Manufacturing,Raw Steel Sheets,161.3,140.93,20.37,16,21.8,344.98
+2026-09-26,Retail,Apparel Stock,454.3,368.6,85.7,29,23.6,452.17
+2026-09-27,Retail,Apparel Stock,446.0,374.98,71.02,26,18.3,504.9
+2026-09-27,Retail,Packaged Snacks,444.0,323.04,120.96,25,17.6,26.35
+2026-09-27,Food,Fresh Vegetables,459.3,306.74,152.56,10,5.6,45.81
+2026-09-27,Energy,HVAC Electricity (kWh),369.2,309.32,59.88,0,31.1,9.9
+2026-09-29,Retail,Packaged Snacks,399.2,278.73,120.47,24,10.3,25.11
+2026-09-29,Manufacturing,Raw Steel Sheets,411.7,355.51,56.19,14,26.4,296.08
+2026-09-29,Energy,Lighting Power (kWh),296.7,263.97,32.73,0,28.8,8.7
+2026-09-29,Food,Fresh Vegetables,566.7,405.02,161.68,3,4.0,45.39
+2026-09-30,Retail,Personal Care,212.6,173.69,38.91,27,30.4,131.87
+2026-09-30,Retail,Personal Care,296.8,260.59,36.21,20,35.4,111.22
+2026-10-01,Food,Fresh Vegetables,111.1,96.3,14.8,2,8.1,46.52
+2026-10-01,Food,Fresh Vegetables,175.8,140.33,35.47,7,5.9,50.9
+2026-10-01,Retail,Apparel Stock,538.6,363.54,175.06,32,14.7,441.18
+2026-10-01,Energy,HVAC Electricity (kWh),185.6,160.39,25.21,0,31.3,8.29
+2026-10-02,Energy,Lighting Power (kWh),232.1,206.18,25.92,0,27.5,7.86
+2026-10-02,Manufacturing,Raw Steel Sheets,392.4,318.04,74.36,19,23.0,277.21
+2026-10-02,Manufacturing,Packaging Film,441.2,361.45,79.75,12,25.6,83.31
+2026-10-02,Food,Bakery Items,178.8,137.66,41.14,6,19.1,33.27
+2026-10-02,Food,Dairy Products,372.8,313.81,58.99,1,2.6,57.15
+2026-10-03,Retail,Packaged Snacks,478.0,368.03,109.97,21,22.7,27.93
+2026-10-03,Energy,Lighting Power (kWh),311.5,293.72,17.78,0,24.2,8.88
+2026-10-03,Manufacturing,Raw Steel Sheets,535.0,335.7,199.3,21,15.0,284.42
+2026-10-04,Retail,Apparel Stock,243.7,205.95,37.75,32,19.2,455.9
+2026-10-04,Manufacturing,Raw Steel Sheets,112.5,102.13,10.37,13,23.6,277.15
+2026-10-05,Retail,Personal Care,208.9,177.71,31.19,27,29.7,124.86
+2026-10-05,Energy,HVAC Electricity (kWh),497.1,380.94,116.16,0,29.2,9.55
+2026-10-05,Manufacturing,Packaging Film,472.4,341.52,130.88,14,19.1,77.27
+2026-10-05,Energy,Lighting Power (kWh),85.6,75.09,10.51,0,28.6,8.25
+2026-10-05,Retail,Packaged Snacks,578.5,430.57,147.93,17,19.4,27.39
+2026-10-05,Manufacturing,Raw Steel Sheets,443.0,375.43,67.57,13,28.4,271.75
+2026-10-05,Retail,Apparel Stock,550.3,399.42,150.88,28,27.0,514.5
+2026-10-06,Energy,HVAC Electricity (kWh),209.3,182.76,26.54,0,30.7,9.88
+2026-10-06,Manufacturing,Raw Steel Sheets,430.6,348.55,82.05,13,21.9,275.34
+2026-10-06,Energy,HVAC Electricity (kWh),352.0,299.88,52.12,0,32.4,9.5
+2026-10-08,Manufacturing,Packaging Film,547.4,429.24,118.16,10,23.9,91.36
+2026-10-08,Energy,Lighting Power (kWh),438.2,364.12,74.08,0,27.6,7.98
+2026-10-08,Manufacturing,Raw Steel Sheets,493.5,356.2,137.3,20,21.4,289.0
+2026-10-09,Retail,Packaged Snacks,491.2,413.51,77.69,19,24.5,26.65
+2026-10-09,Manufacturing,Packaging Film,389.3,331.53,57.77,10,28.6,91.46
+2026-10-09,Food,Bakery Items,173.2,135.46,37.74,1,28.6,39.15
+2026-10-11,Manufacturing,Raw Steel Sheets,495.7,403.49,92.21,14,25.8,273.67
+2026-10-11,Manufacturing,Raw Steel Sheets,352.8,308.06,44.74,16,26.5,291.93
+2026-10-12,Retail,Personal Care,248.8,229.82,18.98,22,25.5,120.93
+2026-10-12,Retail,Apparel Stock,122.0,112.17,9.83,27,25.5,499.04
+2026-10-12,Retail,Apparel Stock,166.3,140.69,25.61,31,28.4,408.62
+2026-10-12,Retail,Personal Care,339.3,293.16,46.14,27,24.4,119.93
+2026-10-12,Energy,Lighting Power (kWh),430.8,350.79,80.01,0,23.0,7.57
+2026-10-12,Food,Dairy Products,571.8,397.56,174.24,4,4.1,65.56
+2026-10-13,Food,Fresh Vegetables,431.5,293.98,137.52,7,0.5,47.77
+2026-10-13,Manufacturing,Raw Steel Sheets,468.5,385.74,82.76,16,28.6,340.27
+2026-10-14,Food,Dairy Products,224.6,178.0,46.6,8,7.7,56.79
+2026-10-14,Food,Bakery Items,133.6,98.52,35.08,8,18.5,33.65
+2026-10-15,Energy,HVAC Electricity (kWh),141.4,123.52,17.88,0,23.5,10.14
+2026-10-15,Food,Dairy Products,329.2,289.44,39.76,2,1.3,58.79
+2026-10-15,Energy,Lighting Power (kWh),227.3,200.01,27.29,0,28.4,7.76
+2026-10-16,Energy,HVAC Electricity (kWh),592.5,409.18,183.32,0,29.1,10.3
+2026-10-16,Manufacturing,Packaging Film,191.4,166.66,24.74,13,27.3,83.81
+2026-10-17,Manufacturing,Packaging Film,192.7,155.23,37.47,16,28.2,87.86
+2026-10-18,Retail,Apparel Stock,379.4,311.71,67.69,31,18.4,438.33
+2026-10-18,Retail,Personal Care,260.2,223.29,36.91,25,16.6,109.23
+2026-10-19,Food,Dairy Products,292.6,219.01,73.59,8,-5.3,58.76
+2026-10-19,Energy,HVAC Electricity (kWh),148.5,129.72,18.78,0,30.9,8.37
+2026-10-20,Retail,Apparel Stock,535.9,437.01,98.89,25,16.4,497.31
+2026-10-20,Food,Dairy Products,230.3,185.28,45.02,6,-2.8,62.5
+2026-10-20,Retail,Packaged Snacks,429.6,375.5,54.1,17,19.1,27.42
+2026-10-21,Food,Dairy Products,477.2,328.39,148.81,9,5.4,63.49
+2026-10-21,Manufacturing,Packaging Film,358.8,331.04,27.76,10,24.7,94.72
+2026-10-21,Food,Bakery Items,127.2,100.49,26.71,4,24.6,39.64
+2026-10-21,Food,Fresh Vegetables,395.3,309.92,85.38,5,7.6,49.83
+2026-10-22,Retail,Packaged Snacks,292.4,237.65,54.75,25,18.9,22.86
+2026-10-22,Energy,Lighting Power (kWh),586.7,408.11,178.59,0,29.4,8.45
+2026-10-22,Food,Dairy Products,250.5,218.59,31.91,3,5.7,57.03
+2026-10-23,Manufacturing,Packaging Film,230.7,196.06,34.64,12,31.7,89.47
+2026-10-23,Energy,HVAC Electricity (kWh),135.0,115.78,19.22,0,32.6,9.94
+2026-10-23,Retail,Apparel Stock,348.4,296.81,51.59,31,21.9,417.56
+2026-10-23,Retail,Apparel Stock,100.9,88.19,12.71,30,26.5,446.03
+2026-10-24,Manufacturing,Raw Steel Sheets,544.1,384.81,159.29,19,28.7,309.86
+2026-10-24,Energy,Lighting Power (kWh),482.7,382.3,100.4,0,25.2,8.96
+2026-10-24,Retail,Personal Care,214.6,180.16,34.44,26,18.0,121.45
+2026-10-24,Food,Bakery Items,433.3,296.2,137.1,3,20.9,40.23
+2026-10-24,Retail,Personal Care,473.2,349.26,123.94,24,14.8,108.33
+2026-10-24,Food,Dairy Products,313.1,268.65,44.45,2,2.0,55.2
+2026-10-24,Food,Dairy Products,454.0,280.56,173.44,9,4.6,58.79
+2026-10-25,Energy,HVAC Electricity (kWh),235.7,212.83,22.87,0,25.4,8.16
+2026-10-27,Manufacturing,Raw Steel Sheets,239.7,192.57,47.13,21,24.7,299.03

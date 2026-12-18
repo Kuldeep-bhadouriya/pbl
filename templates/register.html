@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Register - AI Wastage Reduction{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h4 class="card-title mb-3">Create Account</h4>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password (min 6 chars)</label>
+            <input type="password" name="password" class="form-control" minlength="6" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Role</label>
+            <select name="role" class="form-select">
+              <option value="user">Industry / User</option>
+              <option value="management">Management (Analytics Viewer)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Register</button>
+        </form>
+        <div class="mt-3 text-center small">
+          Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
